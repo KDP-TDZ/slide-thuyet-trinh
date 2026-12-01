@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StudyCheck AI — Bảo vệ đề tài KHKT 2026–2027</title>
+<meta name="description" content="StudyCheck AI: hệ thống hỗ trợ kiểm định chất lượng tài liệu học tập và tự động xây dựng câu hỏi trắc nghiệm bằng AI — KHKT cấp trường 2026–2027, THPT Số 1 Phù Mỹ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<script id="edits">window.__EDITS=window.__EDITS||null;</script>
+<style>
+:root{--u:min(1vw,1.7778vh);--e:cubic-bezier(.16,1,.3,1);--pop:cubic-bezier(.34,1.56,.64,1);--dir:1;--mx:0;--my:0;--p:0;
+--ink:#141413;--body:#3d3d3a;--muted:#6c6a64;--ok:#5db872;--err:#c64545;--warn:#d4a017;
+--f-serif:'Newsreader','Cormorant Garamond',Georgia,'Times New Roman',serif;
+--f-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+--f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace}
+body[data-th=warm]{--pri:#cc785c;--pri-act:#a9583e;--pri-ink:#a9583e;--tl:#5db8a6;--am:#e8a55a;--paper:#faf9f5;--soft:#f5f0e8;--card:#efe9de;--strong:#e8e0d2;--dk:#181715;--dk2:#252320;--dk3:#1f1e1b;--hl:#e6dfd8;--bg-deep:#181715}
+body[data-th=cobalt]{--pri:#3B82F6;--pri-act:#2563eb;--pri-ink:#1d4ed8;--tl:#1EAD91;--am:#e8a55a;--paper:#f7f9fc;--soft:#eef3f9;--card:#e4ecf5;--strong:#d8e3f0;--dk:#0f1722;--dk2:#18222f;--dk3:#131c28;--hl:#d5e0ec;--bg-deep:#0f1722}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:var(--bg-deep);font-family:var(--f-sans);color:#faf9f5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:var(--dk);isolation:isolate;container-type:size}
+#slides{position:absolute;inset:0}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.vig{position:absolute;inset:0;z-index:31;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 66%,rgba(20,14,8,.2) 100%)}
+.frame{position:absolute;inset:calc(var(--u)*1.1);z-index:35;pointer-events:none;border:1px solid color-mix(in srgb,var(--pri) 38%,transparent);border-radius:calc(var(--u)*.5)}
+.frame::before{content:'';position:absolute;inset:calc(var(--u)*.45);border:1px solid color-mix(in srgb,var(--pri) 18%,transparent);border-radius:calc(var(--u)*.3)}
+.fcn{position:absolute;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);color:var(--pri)}
+.fcn.a{left:calc(var(--u)*-.5);top:calc(var(--u)*-.5)}.fcn.b{right:calc(var(--u)*-.5);top:calc(var(--u)*-.5);transform:scaleX(-1)}.fcn.c{left:calc(var(--u)*-.5);bottom:calc(var(--u)*-.5);transform:scaleY(-1)}.fcn.d{right:calc(var(--u)*-.5);bottom:calc(var(--u)*-.5);transform:scale(-1)}
+
+/* ---------- slide base ---------- */
+.sc{position:absolute;inset:0;visibility:hidden;opacity:0;padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6);display:flex;flex-direction:column;color:var(--fg);overflow:hidden;font-size:calc(var(--u)*1.2)}
+.sc.on{visibility:visible;opacity:1}
+.sc>*{position:relative}
+.sc>.bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+.sc.sp{display:grid;padding:0}
+.sc:not(.on) *,.sc:not(.on) *::before,.sc:not(.on) *::after{animation-play-state:paused!important}
+body.paused .lp,body.paused .lp::before,body.paused .lp::after,body.paused .lp *{animation-play-state:paused!important}
+
+.t-paper{--bg:var(--paper);--fg:#141413;--fg2:#3d3d3a;--mut:#6c6a64;--ln:var(--hl);--ln2:#d3c9b8;--sf:var(--card);--ac:var(--pri-ink);--ac2:#27796a;--grid:rgba(20,20,19,.05)}
+.t-vivid{--bg:var(--soft);--fg:#141413;--fg2:#3d3d3a;--mut:#5f5d57;--ln:#dccfbd;--ln2:#c9bba5;--sf:var(--paper);--ac:var(--pri-ink);--ac2:#27796a;--grid:rgba(20,20,19,.05)}
+.t-dark,.t-opener,.t-finale{--bg:var(--dk);--fg:#faf9f5;--fg2:#d6d2c9;--mut:#a09d96;--ln:rgba(250,249,245,.15);--ln2:rgba(250,249,245,.28);--sf:var(--dk2);--ac:var(--pri);--ac2:var(--tl);--grid:rgba(250,249,245,.045)}
+.t-paper .bg{background:radial-gradient(calc(var(--u)*60) calc(var(--u)*40) at 88% -4%,color-mix(in srgb,var(--pri) 11%,transparent),transparent),radial-gradient(calc(var(--u)*40) calc(var(--u)*30) at 0% 100%,color-mix(in srgb,var(--tl) 8%,transparent),transparent),var(--bg)}
+.t-vivid .bg{background:radial-gradient(calc(var(--u)*70) calc(var(--u)*50) at 100% 100%,color-mix(in srgb,var(--pri) 24%,transparent),transparent),radial-gradient(calc(var(--u)*50) calc(var(--u)*40) at 0% 0%,color-mix(in srgb,var(--am) 20%,transparent),transparent),var(--bg)}
+.t-dark .bg{background:radial-gradient(calc(var(--u)*60) calc(var(--u)*40) at 82% -6%,color-mix(in srgb,var(--pri) 16%,transparent),transparent),radial-gradient(calc(var(--u)*50) calc(var(--u)*40) at 0% 104%,color-mix(in srgb,var(--tl) 9%,transparent),transparent),var(--bg)}
+.t-opener .bg{background:radial-gradient(calc(var(--u)*54) calc(var(--u)*44) at 78% 42%,color-mix(in srgb,var(--pri) 24%,transparent),transparent),radial-gradient(calc(var(--u)*40) calc(var(--u)*30) at 0% 100%,color-mix(in srgb,var(--tl) 10%,transparent),transparent),var(--bg)}
+.t-finale .bg{background:radial-gradient(calc(var(--u)*60) calc(var(--u)*46) at 50% 110%,color-mix(in srgb,var(--pri) 34%,transparent),transparent),radial-gradient(calc(var(--u)*44) calc(var(--u)*30) at 100% 0%,color-mix(in srgb,var(--tl) 12%,transparent),transparent),var(--bg)}
+.bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(var(--u)*4) calc(var(--u)*4);-webkit-mask-image:radial-gradient(ellipse at 72% 40%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 72% 40%,#000,transparent 72%)}
+.bg::after{content:'';position:absolute;width:calc(var(--u)*46);height:calc(var(--u)*46);left:var(--gx,62%);top:var(--gy,-14%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pri) 13%,transparent),transparent);translate:calc(var(--mx)*calc(var(--u)*-1.6)) calc(var(--my)*calc(var(--u)*-1.6))}
+.slot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;pointer-events:none;z-index:1}
+.slot.has{opacity:.3}
+
+/* ---------- type ---------- */
+.ey{display:flex;align-items:center;gap:calc(var(--u)*1);font:500 calc(var(--u)*1)/1 var(--f-mono);letter-spacing:.14em;color:var(--ac)}
+.ey::before{content:'';width:calc(var(--u)*2.6);height:1px;background:currentColor;flex:none}
+.ti{font:400 calc(var(--u)*3.5)/1.08 var(--f-serif);letter-spacing:-.022em;margin:calc(var(--u)*1.1) 0 0;color:var(--fg);text-wrap:balance}
+.bd{font:400 calc(var(--u)*1.2)/1.5 var(--f-sans);color:var(--fg2)}
+.mono{font-family:var(--f-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*.7);min-height:calc(var(--u)*3.4);padding:0 calc(var(--u)*1.6);border-radius:8px;border:1px solid var(--ln2);background:transparent;color:var(--fg);font:500 calc(var(--u)*1.05)/1 var(--f-sans);cursor:pointer;text-decoration:none;transition:translate .25s var(--e),background .25s,border-color .25s}
+.btn:hover{translate:0 -2px;border-color:var(--ac)}
+.btn:active{translate:0 1px}
+.btn.pri{background:var(--pri-act);border-color:var(--pri-act);color:#fff}
+.btn.pri:hover{background:var(--pri-act);filter:brightness(1.08)}
+
+/* ---------- entrance primitives (visible by default => reduced-motion safe) ---------- */
+.on .rv{animation:rv .9s var(--e) backwards;animation-delay:calc(.25s + var(--d,0)*1s)}
+.on .rl{animation:rl .9s var(--e) backwards;animation-delay:calc(.25s + var(--d,0)*1s)}
+.on .rz{animation:rz .9s var(--pop) backwards;animation-delay:calc(.25s + var(--d,0)*1s)}
+@keyframes rv{from{opacity:0;translate:0 calc(var(--u)*1.8)}}
+@keyframes rl{from{opacity:0;translate:calc(var(--u)*-2.4) 0}}
+@keyframes rz{from{opacity:0;scale:.9}}
+path.dr,circle.dr,line.dr,polyline.dr{stroke-dasharray:1;stroke-dashoffset:0}
+.on .dr{animation:dr 1.6s var(--e) backwards;animation-delay:calc(.4s + var(--d,0)*1s)}
+@keyframes dr{from{stroke-dashoffset:1}}
+.hd .w{display:inline-block;white-space:nowrap}
+.hd .ch{display:inline-block;transform-origin:50% 100%}
+.on .hd .ch{animation:chIn .95s var(--e) backwards;animation-delay:calc(.3s + var(--i)*.026s)}
+@keyframes chIn{from{opacity:0;transform:perspective(calc(var(--u)*40)) rotateX(-75deg) translateY(.25em)}}
+.hd.prox-ready .ch{text-shadow:0 0 calc(var(--u)*1.2) color-mix(in srgb,var(--pri) calc(var(--pp,0)*80%),transparent)}
+.wr .wd{display:inline-block}
+.on .wr .wd{animation:wdIn .7s var(--e) backwards;animation-delay:calc(.8s + var(--i)*.03s)}
+@keyframes wdIn{from{opacity:0;translate:0 .5em}}
+.on .stamp{animation:stamp 1.1s var(--pop) backwards;animation-delay:1.5s}
+@keyframes stamp{from{rotate:-120deg;scale:0;opacity:0}}
+@keyframes pulse{0%,100%{opacity:.35;scale:.85}50%{opacity:1;scale:1}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes ring{0%{opacity:.9;scale:.8}18%{opacity:0;scale:1.5}100%{opacity:0}}
+
+/* ---------- transition ---------- */
+#wipe{position:absolute;inset:0;z-index:40;pointer-events:none;visibility:hidden;overflow:hidden}
+#wipe.go{visibility:visible}
+#wipe .cv{position:absolute;inset:0;background:var(--dk);clip-path:inset(0 0 0 100%);display:grid;place-items:center;background-image:linear-gradient(rgba(250,249,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(250,249,245,.05) 1px,transparent 1px);background-size:calc(var(--u)*3) calc(var(--u)*3)}
+#wipe .cv span{font:500 calc(var(--u)*1.1) var(--f-mono);letter-spacing:.2em;color:var(--pri)}
+#wipe .sl{position:absolute;inset:0}
+#wipe .ln{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*.3);background:linear-gradient(180deg,var(--tl),var(--pri) 50%,var(--am));box-shadow:0 0 calc(var(--u)*2.4) var(--pri),0 0 calc(var(--u)*6) color-mix(in srgb,var(--pri) 50%,transparent)}
+#wipe .ln::before{content:'';position:absolute;top:0;bottom:0;width:calc(var(--u)*14)}
+#wipe.f .ln::before{left:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 32%,transparent),transparent)}
+#wipe.b .ln::before{right:100%;background:linear-gradient(270deg,color-mix(in srgb,var(--pri) 32%,transparent),transparent)}
+
+/* ---------- HUD & overlays (px based, usable at any viewport) ---------- */
+.brand{position:fixed;top:12px;left:12px;z-index:50;height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;background:rgba(24,23,21,.8);border:1px solid rgba(250,249,245,.14);font:500 12px var(--f-mono);color:#faf9f5}
+.brand i{font-style:normal;color:var(--pri)}
+.hud{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:6px;align-items:center}
+.hb{min-width:36px;height:36px;padding:0 10px;border-radius:8px;border:1px solid rgba(250,249,245,.16);background:rgba(24,23,21,.8);color:#faf9f5;font:500 12px var(--f-mono);display:inline-flex;gap:6px;align-items:center;justify-content:center;cursor:pointer;transition:translate .2s var(--e),background .2s,border-color .2s}
+.hb:hover{translate:0 -2px;background:rgba(37,35,32,.96)}
+.hb:active{translate:0 1px}
+.hb.act{border-color:var(--pri);color:var(--pri)}
+.hb.off b{text-decoration:line-through;opacity:.6}
+.hb .lb{display:none;font-family:var(--f-sans);font-weight:500}
+@media(min-width:1280px){.hb .lb{display:inline}}
+#pg{position:fixed;left:0;bottom:0;height:3px;width:100%;background:var(--pri);transform-origin:0 50%;transform:scaleX(0);z-index:55;transition:transform .8s var(--e)}
+@media (max-width:820px),(pointer:coarse){
+ .hb{min-width:44px;height:44px}
+ .hud{top:auto;bottom:10px;left:8px;right:8px;justify-content:center;flex-wrap:wrap}
+ .hb.nv{display:none}.brand{display:none}
+}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(15,14,12,.94);display:none;overflow:auto;padding:5vh 4vw 9vh;color:#faf9f5}
+.ov.open{display:block}
+.ov h2{font:400 32px/1.1 var(--f-serif);letter-spacing:-.02em;margin:0 auto 18px;max-width:1280px}
+.ov .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:1280px;margin:0 auto}
+.oc{border:1px solid rgba(250,249,245,.16);border-radius:12px;padding:14px 14px 12px;text-align:left;cursor:pointer;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:translate .25s var(--e),border-color .25s;background:var(--tb);color:var(--tf)}
+.oc:hover{translate:0 -2px;border-color:var(--pri)}
+.oc:active{translate:0 1px}
+.oc.cur{outline:2px solid var(--pri);outline-offset:2px}
+.oc small{font:500 11px var(--f-mono);opacity:.75;letter-spacing:.06em}
+.oc b{font:400 19px/1.2 var(--f-serif);letter-spacing:-.01em}
+.oc[data-tone=paper]{--tb:#faf9f5;--tf:#141413}.oc[data-tone=vivid]{--tb:#efe9de;--tf:#141413}
+.oc[data-tone=dark],.oc[data-tone=opener],.oc[data-tone=finale]{--tb:#252320;--tf:#faf9f5}
+.ov .hint{max-width:1280px;margin:18px auto 0;font:400 12px/1.6 var(--f-mono);color:#a09d96}
+.xbtn{position:fixed;top:14px;right:14px;z-index:72;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(250,249,245,.25);background:rgba(24,23,21,.9);cursor:pointer;font:500 13px var(--f-sans);color:#faf9f5}
+#lb{position:fixed;inset:0;z-index:75;background:rgba(15,14,12,.82);display:none;place-items:center;padding:20px}
+#lb.open{display:grid}
+#lb .card{width:min(560px,100%);border-radius:16px;padding:28px;background:var(--tb);color:var(--tf);border:1px solid rgba(250,249,245,.18);animation:lbIn .5s var(--pop)}
+@keyframes lbIn{from{opacity:0;scale:.92}}
+#lb[data-tone=paper] .card{--tb:#faf9f5;--tf:#141413}#lb[data-tone=vivid] .card{--tb:#efe9de;--tf:#141413}
+#lb[data-tone=dark] .card,#lb[data-tone=opener] .card,#lb[data-tone=finale] .card{--tb:#252320;--tf:#faf9f5}
+#lb .no{font:500 12px var(--f-mono);letter-spacing:.14em;color:var(--pri)}
+#lb h3{font:400 34px/1.1 var(--f-serif);letter-spacing:-.02em;margin:10px 0 10px}
+#lb p{font:400 16px/1.55 var(--f-sans);margin:0 0 20px;opacity:.85}
+#lb .row{display:flex;gap:10px;flex-wrap:wrap}
+#lb .b{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid currentColor;background:transparent;cursor:pointer;font:500 14px var(--f-sans);color:inherit;transition:translate .2s var(--e)}
+#lb .b:hover{translate:0 -2px}#lb .b:active{translate:0 1px}
+#lb .b.p{background:var(--pri-act);border-color:var(--pri-act);color:#fff}
+#toast{position:fixed;left:50%;bottom:64px;translate:-50% 12px;z-index:90;padding:10px 16px;border-radius:8px;background:#252320;color:#faf9f5;border:1px solid rgba(250,249,245,.18);font:500 13px var(--f-sans);opacity:0;pointer-events:none;transition:opacity .3s,translate .4s var(--e);max-width:92vw;text-align:center}
+#toast.show{opacity:1;translate:-50% 0}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:65;pointer-events:none}
+
+/* editor */
+#ed{position:fixed;top:0;right:0;bottom:0;width:min(390px,100vw);z-index:80;background:#1f1e1b;color:#faf9f5;border-left:1px solid rgba(250,249,245,.14);translate:100% 0;transition:translate .5s var(--e);display:flex;flex-direction:column;visibility:hidden}
+#ed.open{translate:0 0;visibility:visible}
+#ed header{padding:14px 16px;border-bottom:1px solid rgba(250,249,245,.12);display:flex;align-items:center;gap:8px;justify-content:space-between}
+#ed header b{font:500 12px var(--f-mono);letter-spacing:.1em;color:var(--pri)}
+#ed .bd2{flex:1;overflow:auto;padding:14px 16px}
+#ed label{display:block;font:500 11px var(--f-mono);letter-spacing:.06em;color:#a09d96;margin:14px 0 5px}
+#ed textarea{width:100%;min-height:60px;resize:vertical;border-radius:8px;border:1px solid rgba(250,249,245,.18);background:#181715;color:#faf9f5;padding:9px 10px;font:400 14px/1.45 var(--f-sans)}
+#ed .eb{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(250,249,245,.2);background:#252320;cursor:pointer;font:500 12px var(--f-sans);color:#faf9f5;transition:translate .2s var(--e)}
+#ed .eb:hover{translate:0 -2px;border-color:var(--pri)}#ed .eb:active{translate:0 1px}
+#ed .eb.p{background:var(--pri-act);border-color:var(--pri-act);color:#fff}
+#ed footer{padding:12px 16px;border-top:1px solid rgba(250,249,245,.12);display:flex;flex-wrap:wrap;gap:8px}
+#ed h4{font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--pri);margin:20px 0 4px}
+#ed .nvb{display:flex;gap:6px}
+@media (max-width:820px),(pointer:coarse){#ed .eb{min-height:44px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hd.prox-ready .ch{text-shadow:none}}
+</style>
+
+<style>
+/* ===== S1 opener ===== */
+.s1{padding-bottom:calc(var(--u)*3)}
+.s1 .main{flex:1;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:calc(var(--u)*2);min-height:0}
+.s1 .tt{font:400 calc(var(--u)*8.6)/1 var(--f-serif);letter-spacing:-.035em;margin:calc(var(--u)*1.8) 0 calc(var(--u)*2.2);color:var(--fg)}
+.s1 .sub{font-size:calc(var(--u)*1.5);line-height:1.5;max-width:calc(var(--u)*50);color:var(--fg2);margin:0}
+.s1 .meta{margin-top:calc(var(--u)*2);font:400 calc(var(--u)*1.05)/1.6 var(--f-mono);color:var(--mut);max-width:calc(var(--u)*52)}
+.s1 .prism{width:100%;max-height:calc(var(--u)*30);overflow:visible;margin-top:calc(var(--u)*8)}
+.s1 .prism text{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;fill:var(--fg)}
+.s1 .prism .sm{font-size:9px;fill:var(--mut);letter-spacing:.1em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);padding-top:calc(var(--u)*1.8)}
+.kpi{padding:0 calc(var(--u)*2.4);border-left:1px solid var(--ln)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi b{display:block;font:400 calc(var(--u)*5.2)/1 var(--f-serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.kpi b i{font-style:normal;color:var(--ac)}
+.kpi>span{display:block;margin-top:calc(var(--u)*.7);font-size:calc(var(--u)*1.1);line-height:1.4;color:var(--mut)}
+.stamp{position:absolute;top:calc(var(--u)*8.4);right:calc(var(--u)*5.2);width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;text-align:center;font:500 calc(var(--u)*.85)/1.3 var(--f-mono);letter-spacing:.06em;color:var(--ac);background:color-mix(in srgb,var(--dk) 70%,transparent)}
+.stamp::before{content:'';position:absolute;inset:calc(var(--u)*.45);border-radius:50%;border:1px dashed color-mix(in srgb,var(--ac) 60%,transparent)}
+.stamp b{font:400 calc(var(--u)*1.5)/1 var(--f-serif);display:block;margin-bottom:calc(var(--u)*.2)}
+
+/* ===== S2 statement ===== */
+.s2{grid-template-columns:1fr calc(var(--u)*47)}
+.s2 .l{padding:calc(var(--u)*6.4) calc(var(--u)*4) calc(var(--u)*3.6) calc(var(--u)*5.2);display:flex;flex-direction:column}
+.s2 .q{margin:auto 0;font:400 calc(var(--u)*5.1)/1.06 var(--f-serif);letter-spacing:-.03em;color:var(--fg);max-width:calc(var(--u)*46)}
+.s2 .cap{font:400 calc(var(--u)*1.3)/1.5 var(--f-sans);color:var(--mut);border-top:1px solid var(--ln);padding-top:calc(var(--u)*1.2);max-width:calc(var(--u)*40)}
+.s2 .r{background:var(--sf);padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6) calc(var(--u)*3.8);display:flex;flex-direction:column;justify-content:center;gap:0}
+.lk{display:grid;grid-template-columns:calc(var(--u)*3.2) 1fr;gap:calc(var(--u)*1.4);position:relative;padding-bottom:calc(var(--u)*2.4)}
+.lk:last-child{padding-bottom:0}
+.lk:not(:last-child)::before{content:'';position:absolute;left:calc(var(--u)*1.6);top:calc(var(--u)*3.4);bottom:calc(var(--u)*.3);width:1px;background:var(--ln2)}
+.lk .nd{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;font:500 calc(var(--u)*.95) var(--f-mono);color:var(--ac);background:var(--paper)}
+.lk.fin .nd{background:var(--pri-act);color:#fff;border-color:var(--pri-act)}
+.lk .tag{font:500 calc(var(--u)*.85)/1 var(--f-mono);letter-spacing:.14em;color:var(--mut)}
+.lk h3{font:400 calc(var(--u)*1.75)/1.2 var(--f-serif);letter-spacing:-.01em;color:var(--fg);margin:calc(var(--u)*.4) 0 calc(var(--u)*.4)}
+.lk p{font-size:calc(var(--u)*1.1);line-height:1.5;color:var(--fg2);margin:0}
+
+/* ===== S3 split ===== */
+.s3{grid-template-columns:1fr calc(var(--u)*43)}
+.s3 .l{padding:calc(var(--u)*6.4) calc(var(--u)*3.6) calc(var(--u)*3.6) calc(var(--u)*5.2);display:flex;flex-direction:column}
+.s3 .big{display:flex;align-items:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*3.2)}
+.s3 .n10{font:400 calc(var(--u)*17)/.82 var(--f-serif);letter-spacing:-.06em;color:var(--ac);flex:none}
+.s3 .lead{font-size:calc(var(--u)*1.2);line-height:1.55;color:var(--fg2);margin:0}
+.mx{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ln2);border-left:1px solid var(--ln2);position:relative;overflow:hidden;background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.mx>div{border-right:1px solid var(--ln2);border-bottom:1px solid var(--ln2);padding:calc(var(--u)*1.1) calc(var(--u)*1.2);display:flex;flex-direction:column;gap:calc(var(--u)*.5);border-top:calc(var(--u)*.3) solid var(--c);margin-top:-1px}
+.mx i{font:500 calc(var(--u)*1.5)/1 var(--f-mono);font-style:normal;color:var(--c)}
+.mx b{font:500 calc(var(--u)*1.1) var(--f-sans);color:var(--fg)}
+.mx small{font:400 calc(var(--u)*.8) var(--f-mono);color:var(--mut)}
+.mx::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);translate:-120% 0;animation:sweep 6s var(--e) infinite 2s;pointer-events:none}
+@keyframes sweep{0%{translate:-120% 0}35%,100%{translate:120% 0}}
+.s3 .r{background:var(--dk);color:#faf9f5;padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6) calc(var(--u)*3.6);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;--fg:#faf9f5;--fg2:#d6d2c9;--mut:#a09d96;--ln:rgba(250,249,245,.2);--ac:var(--pri)}
+.pl{border-top:1px solid var(--ln);padding:calc(var(--u)*1.8) calc(var(--u)*1.6) calc(var(--u)*1.2) 0}
+.pl:nth-child(2n){padding-left:calc(var(--u)*1.8);border-left:1px solid var(--ln)}
+.pl .no{font:500 calc(var(--u)*1) var(--f-mono);color:var(--ac)}
+.pl h3{font:400 calc(var(--u)*1.9)/1.2 var(--f-serif);letter-spacing:-.01em;margin:calc(var(--u)*.7) 0 calc(var(--u)*.6);color:var(--fg)}
+.pl p{font-size:calc(var(--u)*1.1);line-height:1.5;color:var(--fg2);margin:0}
+
+/* ===== S4 process ===== */
+.s4 .pil{display:grid;grid-template-columns:repeat(4,1fr);margin-top:calc(var(--u)*2.4)}
+.s4 .pi{border-left:1px solid color-mix(in srgb,var(--ac) 60%,transparent);padding:0 calc(var(--u)*1.8) 0 calc(var(--u)*1.6)}
+.pi .no{font:500 calc(var(--u)*1) var(--f-mono);color:var(--ac)}
+.pi h3{font:400 calc(var(--u)*2.1)/1.2 var(--f-serif);letter-spacing:-.01em;margin:calc(var(--u)*.7) 0 calc(var(--u)*.6);color:var(--fg)}
+.pi p{font-size:calc(var(--u)*1.25);line-height:1.5;color:var(--fg2);margin:0}
+.proc{margin-top:auto;position:relative;container-type:inline-size;padding-top:calc(var(--u)*.5)}
+.proc .rail{position:absolute;left:8.333%;right:8.333%;top:calc(var(--u)*2.4);height:1px;background:var(--ac);transform-origin:0 50%}
+.on .proc .rail{animation:sx 1.6s var(--e) backwards;animation-delay:.6s}
+@keyframes sx{from{scale:0 1}}
+.proc .tv{position:absolute;left:calc(8.333% - calc(var(--u)*.5));top:calc(var(--u)*2.4);width:calc(var(--u)*1);height:calc(var(--u)*1);margin-top:calc(var(--u)*-.5);border-radius:50%;background:var(--ac);box-shadow:0 0 calc(var(--u)*1.4) var(--ac);animation:trav 4.2s linear infinite}
+@keyframes trav{0%{translate:0 0;opacity:0}6%{opacity:1}84%{opacity:1}92%,100%{translate:83.33cqw 0;opacity:0}}
+.pr{display:grid;grid-template-columns:repeat(6,1fr)}
+.st{text-align:center;padding:0 calc(var(--u)*.8)}
+.st .nd{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8);border-radius:50%;margin:0 auto calc(var(--u)*1.2);background:var(--dk);border:1px solid var(--ac);display:grid;place-items:center;font:500 calc(var(--u)*1.1) var(--f-mono);color:var(--fg);position:relative;z-index:1}
+.st .nd::after{content:'';position:absolute;inset:calc(var(--u)*-.5);border-radius:50%;border:1px solid var(--ac);opacity:0;animation:ring 4.2s infinite;animation-delay:calc(var(--i)*.6s)}
+.st small{display:block;font:500 calc(var(--u)*.85) var(--f-mono);letter-spacing:.12em;color:var(--mut);margin-bottom:calc(var(--u)*.4)}
+.st h4{font:500 calc(var(--u)*1.15)/1.3 var(--f-sans);margin:0;color:var(--fg)}
+
+/* ===== S5 hinged ===== */
+.s5 .sub{font-size:calc(var(--u)*1.5);color:var(--fg2);margin:calc(var(--u)*.9) 0 0}
+.s5 .arch{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.4);perspective:calc(var(--u)*140)}
+.pn{position:relative;transform-origin:left center;background:var(--dk2);border:1px solid var(--ln);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.8) calc(var(--u)*1.5) calc(var(--u)*1.5);display:flex;flex-direction:column;min-height:calc(var(--u)*27);gap:calc(var(--u)*1)}
+.on .pn{animation:hinge 1.1s var(--e) backwards;animation-delay:calc(.5s + var(--i)*.14s)}
+@keyframes hinge{from{rotate:y -94deg;opacity:0}}
+.pn::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--u)*.35);background:var(--tc);border-radius:calc(var(--u)*1.2) calc(var(--u)*1.2) 0 0}
+.pn .tier{font:500 calc(var(--u)*.8)/1.3 var(--f-mono);letter-spacing:.1em;color:var(--tc)}
+.pn h3{font:400 calc(var(--u)*1.9)/1.15 var(--f-serif);letter-spacing:-.01em;margin:0;color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5)}
+.chip{font:500 calc(var(--u)*.92)/1 var(--f-mono);padding:calc(var(--u)*.55) calc(var(--u)*.75);border:1px solid var(--ln2);border-radius:calc(var(--u)*.6);color:var(--fg);white-space:nowrap}
+.pn p{font-size:calc(var(--u)*1);line-height:1.45;color:var(--mut);margin:auto 0 0}
+.pn .arw{position:absolute;right:calc(var(--u)*-1.5);top:50%;width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);margin-top:calc(var(--u)*-.8);border-radius:50%;background:var(--dk);border:1px solid var(--tc);z-index:3;display:grid;place-items:center;font:500 calc(var(--u)*.9)/1 var(--f-mono);color:var(--tc);animation:pulse 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+.pn svg.mini{width:100%;height:calc(var(--u)*5.6);margin-top:calc(var(--u)*.3)}
+
+/* ===== S6 stat ===== */
+.s6 .strip{margin-top:calc(var(--u)*2.6);flex:1;display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf);border-radius:calc(var(--u)*1.6);overflow:hidden;min-height:0}
+.cp{padding:calc(var(--u)*2.6) calc(var(--u)*2.4);border-left:1px solid var(--ln2);display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2)}
+.cp:first-child{border-left:0}
+.cp .k{font:500 calc(var(--u)*.9) var(--f-mono);letter-spacing:.14em;color:var(--mut)}
+.cp h3{font:400 calc(var(--u)*2.5)/1.1 var(--f-serif);letter-spacing:-.02em;margin:0;color:var(--fg)}
+.cp p{font-size:calc(var(--u)*1.1);line-height:1.55;color:var(--fg2);margin:0}
+.rg{position:relative;width:calc(var(--u)*13.6);height:calc(var(--u)*13.6);margin:calc(var(--u)*.6) 0 calc(var(--u)*.4);flex:none}
+.rg svg{width:100%;height:100%;rotate:-90deg}
+.rg circle{fill:none;stroke-width:5;stroke-linecap:round}
+.rg .tr{stroke:var(--ln2)}
+.rg .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}
+.rg .v small{font:500 calc(var(--u)*1) var(--f-mono);color:var(--mut)}
+.rg .v b{font:400 calc(var(--u)*4.6)/1 var(--f-serif);letter-spacing:-.03em;color:var(--fg);font-variant-numeric:tabular-nums;margin:calc(var(--u)*.15) 0}
+.rg .v em{font:500 calc(var(--u)*1.05) var(--f-mono);font-style:normal;color:var(--c)}
+
+/* ===== S7 unrolling ===== */
+.s7 .row{display:flex;gap:calc(var(--u)*3);align-items:flex-end;justify-content:space-between;margin-top:calc(var(--u)*1.4)}
+.s7 .q{font:400 calc(var(--u)*2.4)/1.15 var(--f-serif);letter-spacing:-.02em;max-width:calc(var(--u)*50);color:var(--fg);margin:0;text-wrap:balance}
+.s7 .facts{display:flex;gap:calc(var(--u)*1.6)}
+.s7 .facts div{border-left:1px solid var(--ac);padding-left:calc(var(--u)*1.2);font:400 calc(var(--u)*1)/1.4 var(--f-mono);color:var(--fg2);max-width:calc(var(--u)*15)}
+.s7 .facts b{display:block;font:400 calc(var(--u)*2.3)/1.1 var(--f-serif);color:var(--fg);margin-bottom:calc(var(--u)*.3)}
+.bp{margin-top:auto;position:relative;border:1px solid var(--ln);border-radius:calc(var(--u)*1.2);background-color:var(--dk3);background-image:linear-gradient(rgba(250,249,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(250,249,245,.04) 1px,transparent 1px);background-size:calc(var(--u)*2.4) calc(var(--u)*2.4);padding:calc(var(--u)*2.4);display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:calc(var(--u)*3.6);overflow:hidden;container-type:inline-size;height:calc(var(--u)*30)}
+.on .bp{animation:unroll 1.6s var(--e) backwards;animation-delay:.5s}
+@keyframes unroll{from{clip-path:inset(0 100% 0 0)}}
+.bp .roll{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*.8);background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:0;z-index:4}
+.on .bp .roll{animation:rollbar 1.6s var(--e) backwards;animation-delay:.5s}
+@keyframes rollbar{from{translate:0 0;opacity:1}to{translate:100cqw 0;opacity:.8}}
+.bp .con{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.bp .con path{fill:none;stroke:var(--ac);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:5 7;animation:flow 1.4s linear infinite}
+.bc{border:1px solid var(--ln2);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.4) calc(var(--u)*1.6);background:var(--dk2);position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.bc .no{font:500 calc(var(--u)*.9) var(--f-mono);color:var(--ac);letter-spacing:.1em}
+.bc h3{font:400 calc(var(--u)*1.55)/1.2 var(--f-serif);margin:calc(var(--u)*.5) 0 calc(var(--u)*.5);color:var(--fg)}
+.bc p{font-size:calc(var(--u)*1.02);line-height:1.45;color:var(--fg2);margin:0}
+.bp .mid{display:grid;grid-template-rows:1fr 1fr;gap:calc(var(--u)*2)}
+.bp .thr{position:absolute;left:32.3%;top:50%;translate:-50% -50%;z-index:3;padding:calc(var(--u)*.5) calc(var(--u)*.9);border-radius:9999px;background:var(--pri-act);color:#fff;font:500 calc(var(--u)*.95) var(--f-mono);white-space:nowrap}
+
+/* ===== S8 step-through ===== */
+.s8{display:grid;grid-template-columns:calc(var(--u)*36) 1fr;gap:calc(var(--u)*4)}
+.s8 .ti{font-size:calc(var(--u)*3)}
+.stp{display:flex;flex-direction:column;margin-top:calc(var(--u)*2)}
+.sb{text-align:left;border:0;border-top:1px solid var(--ln);background:none;padding:calc(var(--u)*1.2) 0 calc(var(--u)*1.2) calc(var(--u)*1.6);position:relative;cursor:pointer;color:var(--fg);transition:translate .25s var(--e)}
+.sb:hover{translate:calc(var(--u)*.3) 0}
+.sb:active{translate:0 1px}
+.sb::before{content:'';position:absolute;left:0;top:calc(var(--u)*1.2);bottom:calc(var(--u)*1.2);width:calc(var(--u)*.3);background:var(--pri);scale:1 0;transform-origin:50% 0;transition:scale .5s var(--e)}
+.sb.act::before{scale:1 1}
+.sb .no{font:500 calc(var(--u)*.9) var(--f-mono);color:var(--ac)}
+.sb h3{font:400 calc(var(--u)*1.55)/1.2 var(--f-serif);margin:calc(var(--u)*.3) 0 0;color:var(--fg)}
+.sb p{font-size:calc(var(--u)*1.05);line-height:1.45;color:var(--fg2);margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--e),opacity .4s,margin .4s}
+.sb.act p{max-height:calc(var(--u)*9);opacity:1;margin-top:calc(var(--u)*.6)}
+.win{height:calc(var(--u)*39);align-self:center;background:var(--dk);border-radius:calc(var(--u)*1.2);overflow:hidden;border:1px solid #2f2d29;position:relative;color:#faf9f5;--fg:#faf9f5;--fg2:#d6d2c9;--mut:#a09d96;--ln:rgba(250,249,245,.16)}
+.win .bar{height:calc(var(--u)*3.4);display:flex;align-items:center;gap:calc(var(--u)*.6);padding:0 calc(var(--u)*1.4);border-bottom:1px solid rgba(250,249,245,.12);font:500 calc(var(--u)*.9) var(--f-mono);color:#a09d96}
+.win .bar i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#46433e}
+.win .bar span{margin-left:auto;color:var(--pri);letter-spacing:.08em}
+.scr{position:absolute;left:0;right:0;top:calc(var(--u)*3.4);bottom:0;padding:calc(var(--u)*1.8);opacity:0;visibility:hidden;translate:calc(var(--u)*2) 0;transition:opacity .5s var(--e),translate .6s var(--e),visibility 0s .5s;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*1.05)}
+.scr.act{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.mh{display:flex;align-items:center;justify-content:space-between}
+.mh b{font:400 calc(var(--u)*1.7) var(--f-serif)}
+.mh div{display:flex;gap:calc(var(--u)*.6)}
+.pill{font:500 calc(var(--u)*.85) var(--f-mono);padding:calc(var(--u)*.5) calc(var(--u)*.8);border:1px solid var(--ln);border-radius:9999px;color:var(--fg2)}
+.pill.on2{border-color:var(--pri);color:var(--pri)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*.9)}
+.tile{border:1px solid var(--ln);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1.1);background:var(--dk2)}
+.tile i{display:block;width:calc(var(--u)*2);height:calc(var(--u)*.3);background:var(--c);margin-bottom:calc(var(--u)*.8)}
+.tile b{display:block;font:500 calc(var(--u)*1.05)/1.25 var(--f-sans)}
+.tile small{display:block;margin-top:calc(var(--u)*.4);font:400 calc(var(--u)*.85)/1.35 var(--f-sans);color:var(--mut)}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--u)*.9);flex:1;min-height:0}
+.pnl{border:1px solid var(--ln);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1.2);background:var(--dk3);display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.pnl .t{font:500 calc(var(--u)*.85) var(--f-mono);letter-spacing:.1em;color:var(--mut)}
+.mk{background:rgba(232,165,90,.22);border-bottom:2px solid var(--am);padding:0 calc(var(--u)*.2)}
+.meter{height:calc(var(--u)*.7);border-radius:9999px;background:#33302c;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--tl);width:var(--w)}
+.drop{flex:1;border:1.5px dashed rgba(250,249,245,.3);border-radius:calc(var(--u)*1.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1);text-align:center;background:rgba(250,249,245,.03)}
+.drop b{font:400 calc(var(--u)*2) var(--f-serif)}
+.drop .row{display:flex;gap:calc(var(--u)*.7)}
+.fr{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.8) calc(var(--u)*1.1);background:var(--dk2);font:500 calc(var(--u)*.95) var(--f-mono)}
+.fr em{font-style:normal;color:var(--tl)}
+.ps{display:flex;flex-direction:column;gap:calc(var(--u)*.9);flex:1;justify-content:center}
+.ps .it{display:grid;grid-template-columns:calc(var(--u)*2.6) 1fr auto;gap:calc(var(--u)*1);align-items:center;font-size:calc(var(--u)*1.1)}
+.ps .it i{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font:500 calc(var(--u)*.9) var(--f-mono);font-style:normal;color:var(--mut)}
+.ps .it.dn i{background:var(--tl);border-color:var(--tl);color:#141413}
+.ps .it.ac i{border-color:var(--pri);color:var(--pri)}
+.ps .it em{font:500 calc(var(--u)*.85) var(--f-mono);font-style:normal;color:var(--mut)}
+.ps .it.ac em{color:var(--pri)}
+.stripe{height:calc(var(--u)*.6);border-radius:9999px;background:repeating-linear-gradient(90deg,var(--pri) 0 calc(var(--u)*1.2),transparent calc(var(--u)*1.2) calc(var(--u)*2.4));background-size:calc(var(--u)*4.8) 100%;animation:bgm 1.2s linear infinite;width:100%}
+@keyframes bgm{to{background-position:calc(var(--u)*2.4) 0}}
+.orig{background:#f1ead9;border-radius:calc(var(--u)*.6);flex:1;padding:calc(var(--u)*1.2);display:flex;flex-direction:column;gap:calc(var(--u)*.9);background-image:repeating-linear-gradient(transparent 0 calc(var(--u)*2.1),rgba(80,100,160,.28) calc(var(--u)*2.1) calc(var(--u)*2.2));color:#2b2a27}
+.orig span{display:block;height:calc(var(--u)*1.1);border-radius:9999px;background:#4a4a52;opacity:.75;width:var(--w)}
+.orig span.bl{filter:blur(calc(var(--u)*.12));opacity:.35}
+.ocrt{font:400 calc(var(--u)*1.1)/1.8 var(--f-sans);color:var(--fg)}
+.ocrt .fm{font-family:var(--f-mono);color:var(--tl)}
+.caret{display:inline-block;width:1px;height:1.1em;background:var(--pri);vertical-align:text-bottom;animation:pulse 1s steps(2) infinite}
+
+/* ===== S9 compare ===== */
+.s9{display:grid;grid-template-columns:calc(var(--u)*35) 1fr;gap:calc(var(--u)*3.4)}
+.win .bar span[data-s]:not(.act){display:none}
+.s8 .slot.has{opacity:1}
+.s9 .ti{font-size:calc(var(--u)*2.7)}
+.s9 .lc{display:flex;flex-direction:column;min-height:0}
+.ft{margin-top:calc(var(--u)*1.8);display:flex;flex-direction:column}
+.ft div{border-top:1px solid var(--ln2);padding:calc(var(--u)*1) 0 calc(var(--u)*1)}
+.ft b{font:500 calc(var(--u)*.85) var(--f-mono);color:var(--ac);letter-spacing:.1em}
+.ft h3{font:400 calc(var(--u)*1.4)/1.25 var(--f-serif);margin:calc(var(--u)*.3) 0 calc(var(--u)*.3);color:var(--fg)}
+.ft p{font-size:calc(var(--u)*.98);line-height:1.45;color:var(--fg2);margin:0}
+.vw{border-radius:calc(var(--u)*1.2);overflow:hidden;display:flex;flex-direction:column;background:var(--dk);border:1px solid #2f2d29;min-height:0}
+.vw .bar{height:calc(var(--u)*3.4);display:flex;align-items:center;gap:calc(var(--u)*.6);padding:0 calc(var(--u)*1.4);border-bottom:1px solid rgba(250,249,245,.12);font:500 calc(var(--u)*.9) var(--f-mono);color:#a09d96;flex:none}
+.vw .bar i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#46433e}
+.vw .bar span{margin-left:auto;color:var(--pri);letter-spacing:.08em}
+.panes{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.pa{padding:calc(var(--u)*1.8);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.pa.lf{background:#faf9f5;color:#141413}
+.pa.rt{background:var(--dk);color:#faf9f5;border-left:1px solid #2f2d29}
+.pa .lbl{font:500 calc(var(--u)*.85) var(--f-mono);letter-spacing:.1em;color:#6c6a64}
+.pa.rt .lbl{color:#a09d96}
+.doc{font:400 calc(var(--u)*1.3)/1.85 var(--f-sans);color:#252523}
+.hl{padding:.1em .22em;border-radius:.3em;opacity:.45;transition:opacity .4s,box-shadow .4s}
+.hl.bad{background:#f4cccc;box-shadow:inset 0 -.15em 0 var(--err)}
+.hl.miss{background:#f8e3b8;box-shadow:inset 0 -.15em 0 var(--warn)}
+.hl.ok{background:#cfe9d4;box-shadow:inset 0 -.15em 0 var(--ok)}
+.hl.sel{opacity:1}
+.ocr{border-bottom:2px dotted #b08a2b}
+.tabs{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:calc(var(--u)*.6);min-height:calc(var(--u)*3.2);padding:0 calc(var(--u)*1.1);border-radius:8px;border:1px solid rgba(250,249,245,.2);background:transparent;cursor:pointer;font:500 calc(var(--u)*1) var(--f-sans);color:#d6d2c9;transition:translate .2s var(--e),background .2s}
+.tb:hover{translate:0 -2px}.tb:active{translate:0 1px}
+.tb i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-radius:50%;background:var(--c)}
+.tb.act{background:#252320;border-color:var(--c);color:#faf9f5}
+.fd{border:1px solid rgba(250,249,245,.16);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*1.4);background:var(--dk2);flex:1;display:none;flex-direction:column;gap:calc(var(--u)*.8)}
+.fd.act{display:flex;animation:rv .6s var(--e) backwards}
+.fd .st2{font:500 calc(var(--u)*.9) var(--f-mono);letter-spacing:.1em;color:var(--c)}
+.fd q{font:400 calc(var(--u)*1.45)/1.35 var(--f-serif);quotes:none;color:#faf9f5}
+.fd p{margin:0;font-size:calc(var(--u)*1.05);line-height:1.5;color:#d6d2c9}
+.fd .src{margin-top:auto;font:400 calc(var(--u)*.88)/1.45 var(--f-mono);color:#a09d96;border-top:1px solid rgba(250,249,245,.14);padding-top:calc(var(--u)*.8)}
+.exp{display:flex;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.1) calc(var(--u)*1.8);border-top:1px solid rgba(250,249,245,.12);background:var(--dk3);flex:none;align-items:center}
+.exp .btn{color:#faf9f5;border-color:rgba(250,249,245,.25)}
+.exp small{margin-left:auto;font:400 calc(var(--u)*.85) var(--f-mono);color:#a09d96}
+
+/* ===== S10 collage ===== */
+.s10 .ti{font-size:calc(var(--u)*3)}
+.blocks{margin-top:calc(var(--u)*2);display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.qz{background:var(--dk);color:#faf9f5;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*2.2) calc(var(--u)*2.4);margin-right:calc(var(--u)*-2.4);z-index:2;margin-bottom:calc(var(--u)*2.2);display:flex;flex-direction:column;gap:calc(var(--u)*1);--fg:#faf9f5;--fg2:#d6d2c9;--mut:#a09d96;--ln:rgba(250,249,245,.18)}
+.rv2{background:var(--sf);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*2.2) calc(var(--u)*2.4) calc(var(--u)*2.2) calc(var(--u)*5);margin-top:calc(var(--u)*2.2);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.blocks h3{font:400 calc(var(--u)*2.1)/1.1 var(--f-serif);letter-spacing:-.01em;margin:0}
+.blocks .dsc{font-size:calc(var(--u)*1.02);line-height:1.45;margin:0;color:var(--fg2)}
+.pk{display:flex;gap:calc(var(--u)*.6);align-items:center}
+.pk button{min-width:calc(var(--u)*4);min-height:calc(var(--u)*3);border-radius:8px;border:1px solid var(--ln);background:transparent;cursor:pointer;font:500 calc(var(--u)*1.05) var(--f-mono);color:#faf9f5;transition:translate .2s var(--e)}
+.pk button:hover{translate:0 -2px}.pk button:active{translate:0 1px}
+.pk button.act{background:var(--pri-act);border-color:var(--pri-act);color:#fff}
+.pk small{margin-left:calc(var(--u)*.6);font:400 calc(var(--u)*.85) var(--f-mono);color:#a09d96}
+.qq{font:400 calc(var(--u)*1.45)/1.3 var(--f-serif);min-height:calc(var(--u)*3.8);margin:0}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7)}
+.op{display:flex;align-items:center;gap:calc(var(--u)*.8);min-height:calc(var(--u)*3.4);padding:calc(var(--u)*.5) calc(var(--u)*.9);border-radius:8px;border:1px solid var(--ln);background:#1f1e1b;cursor:pointer;text-align:left;font:500 calc(var(--u)*1.05) var(--f-sans);color:#faf9f5;transition:translate .2s var(--e),border-color .2s,background .2s}
+.op:hover{translate:0 -2px;border-color:var(--pri)}.op:active{translate:0 1px}
+.op b{width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font:500 calc(var(--u)*.9) var(--f-mono);flex:none}
+.op.ok{background:rgba(93,184,114,.18);border-color:var(--ok)}
+.op.no{background:rgba(198,69,69,.2);border-color:#e26b6b}
+.fb{font:500 calc(var(--u)*1) var(--f-sans);min-height:calc(var(--u)*1.6);color:#d6d2c9;display:flex;align-items:center;gap:calc(var(--u)*1);justify-content:space-between}
+.tl14{display:flex;align-items:center;gap:0;margin:calc(var(--u)*.4) 0}
+.tl14 span{flex:1;position:relative;font:500 calc(var(--u)*.9) var(--f-mono);color:var(--fg);padding-top:calc(var(--u)*1.4)}
+.tl14 span::before{content:'';position:absolute;top:calc(var(--u)*.3);left:0;width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:var(--pri)}
+.tl14 span::after{content:'';position:absolute;top:calc(var(--u)*.65);left:calc(var(--u)*1);right:calc(var(--u)*.3);height:1px;background:var(--ln2)}
+.tl14 span:last-child::after{display:none}
+.bul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.bul li{font-size:calc(var(--u)*1.02);line-height:1.45;color:var(--fg2);padding-left:calc(var(--u)*1.4);position:relative}
+.bul li::before{content:'';position:absolute;left:0;top:.55em;width:calc(var(--u)*.6);height:calc(var(--u)*.6);background:var(--pri)}
+.bul b{font-weight:500;color:var(--fg)}
+.fcrow{display:grid;grid-template-columns:calc(var(--u)*21) 1fr;gap:calc(var(--u)*1.6);align-items:stretch;margin-top:auto}
+.fc{perspective:calc(var(--u)*80);height:calc(var(--u)*11);cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.fci{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--e)}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.2) calc(var(--u)*1.4);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--ln2)}
+.fcf.fr1{background:var(--paper);color:#141413}
+.fcf.bk{background:var(--dk);color:#faf9f5;transform:rotateY(180deg)}
+.fcf small{font:500 calc(var(--u)*.8) var(--f-mono);letter-spacing:.1em;color:var(--ac)}
+.fcf.bk small{color:var(--pri)}
+.fcf b{font:400 calc(var(--u)*1.5)/1.25 var(--f-serif)}
+.fcf em{font:400 calc(var(--u)*.8) var(--f-mono);font-style:normal;opacity:.6}
+.sv{display:flex;flex-direction:column;gap:calc(var(--u)*.6);justify-content:center}
+.sv small{font:400 calc(var(--u)*.8) var(--f-mono);color:var(--mut)}
+.sv button{min-height:calc(var(--u)*3.2);border-radius:8px;border:1px solid var(--ln2);background:var(--paper);cursor:pointer;font:500 calc(var(--u)*1) var(--f-sans);color:var(--fg);transition:translate .2s var(--e)}
+.sv button:hover{translate:0 -2px;border-color:var(--ac)}.sv button:active{translate:0 1px}
+
+/* ===== S11 deep-dive ===== */
+.s11 .rail{margin-top:calc(var(--u)*2.6);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln)}
+.s11 .rail span{padding:calc(var(--u)*1) 0 0 calc(var(--u)*2);font:500 calc(var(--u)*.9) var(--f-mono);letter-spacing:.12em;color:var(--mut);position:relative}
+.s11 .rail span::before{content:'';position:absolute;left:calc(var(--u)*-.4);top:calc(var(--u)*-.45);width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:var(--ac);animation:pulse 3s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+.s11 .rail span:first-child::before{left:0}
+.mods{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}
+.md{background:none;border:0;border-left:1px solid var(--ln);padding:calc(var(--u)*2.2) calc(var(--u)*2) calc(var(--u)*2);text-align:left;color:inherit;cursor:pointer;position:relative;height:calc(var(--u)*26.5);display:flex;flex-direction:column;gap:calc(var(--u)*1);transition:translate .25s var(--e),background .25s}
+.md:first-child{border-left:0;padding-left:0}
+.md:hover{translate:0 -2px;background:var(--dk2)}
+.md:first-child:hover{padding-left:calc(var(--u)*1.6)}
+.md:active{translate:0 1px}
+.md .big{font:400 calc(var(--u)*6.6)/1 var(--f-serif);letter-spacing:-.04em;color:var(--ac)}
+.md h3{font:400 calc(var(--u)*1.85)/1.2 var(--f-serif);margin:0;color:var(--fg)}
+.md p{font-size:calc(var(--u)*1.08);line-height:1.5;color:var(--fg2);margin:0}
+.md .go{margin-top:auto;font:500 calc(var(--u)*.9) var(--f-mono);letter-spacing:.1em;color:var(--ac)}
+.dd{position:absolute;left:0;right:0;top:0;bottom:0;z-index:20;background:var(--dk);padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6);display:none;grid-template-columns:1.1fr 1fr;gap:calc(var(--u)*5);align-items:center}
+.dd.open{display:grid;animation:ddIn .8s var(--e)}
+@keyframes ddIn{from{clip-path:inset(100% 0 0 0)}}
+.dd .bg2{position:absolute;inset:0;z-index:-1;background:radial-gradient(calc(var(--u)*54) calc(var(--u)*40) at 90% 10%,color-mix(in srgb,var(--pri) 18%,transparent),transparent)}
+.ddc{display:none}
+.ddc.act{display:block}
+.ddc h2{font:400 calc(var(--u)*4)/1.08 var(--f-serif);letter-spacing:-.025em;margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6)}
+.ddc p.l{font-size:calc(var(--u)*1.4);line-height:1.55;color:var(--fg2);margin:0 0 calc(var(--u)*2)}
+.chs{display:flex;gap:calc(var(--u)*.8);flex-wrap:wrap;align-items:center}
+.chs .cx{font:500 calc(var(--u)*1.6) var(--f-mono);padding:calc(var(--u)*.9) calc(var(--u)*1.4);border:1px solid var(--ln2);border-radius:8px}
+.chs .eq{font:400 calc(var(--u)*2.4) var(--f-serif);color:var(--ac)}
+.sbar{display:grid;grid-template-columns:calc(var(--u)*7) 1fr calc(var(--u)*5);gap:calc(var(--u)*1.2);align-items:center;margin:calc(var(--u)*.8) 0;font:500 calc(var(--u)*1.1) var(--f-mono);color:var(--fg2)}
+.sbar div{height:calc(var(--u)*1.4);border-radius:calc(var(--u)*.3);background:#33302c;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--ac);width:var(--w);transform-origin:0 50%;animation:growx 1s var(--e) backwards .3s}
+@keyframes growx{from{scale:0 1}}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.chk li{font-size:calc(var(--u)*1.3);line-height:1.45;color:var(--fg);padding-left:calc(var(--u)*2.6);position:relative}
+.chk li::before{content:'';position:absolute;left:0;top:.35em;width:calc(var(--u)*1.3);height:calc(var(--u)*.7);border-left:2px solid var(--tl);border-bottom:2px solid var(--tl);rotate:-45deg}
+.know{border:1px solid var(--ac);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.4);background:color-mix(in srgb,var(--pri) 8%,var(--dk2))}
+.know small{font:500 calc(var(--u)*1) var(--f-mono);letter-spacing:.14em;color:var(--ac)}
+.know p{font:400 calc(var(--u)*2.1)/1.35 var(--f-serif);margin:calc(var(--u)*1) 0 0;color:var(--fg)}
+.dd .cl{position:absolute;top:calc(var(--u)*4.6);right:calc(var(--u)*5.2);z-index:3}
+
+/* ===== S12 results ===== */
+.s12 .info{display:grid;grid-template-columns:.8fr 1.5fr 1fr .9fr;margin-top:calc(var(--u)*1.4);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.s12 .info div{padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-left:1px solid var(--ln)}
+.s12 .info div:first-child{border-left:0;padding-left:0}
+.s12 .info b{display:block;font:400 calc(var(--u)*2)/1.15 var(--f-serif);color:var(--fg)}
+.s12 .info span{font:400 calc(var(--u)*.92)/1.4 var(--f-mono);color:var(--mut)}
+.s12 .body{display:grid;grid-template-columns:1.05fr 1fr;gap:calc(var(--u)*4);flex:1;min-height:0;margin-top:calc(var(--u)*1.2)}
+.chart svg{width:100%;height:100%;display:block}
+.chart text{font-family:var(--f-sans)}
+.dt{display:flex;flex-direction:column;justify-content:space-between}
+.dt .rw{border-top:1px solid var(--ln);padding:calc(var(--u)*1.1) 0 calc(var(--u)*.9)}
+.dt .rw h4{font:500 calc(var(--u)*1.15) var(--f-sans);margin:0 0 calc(var(--u)*.5);color:var(--fg);display:flex;gap:calc(var(--u)*.8);align-items:baseline;justify-content:space-between}
+.dt .rw h4 em{font:500 calc(var(--u)*.9) var(--f-mono);font-style:normal;color:var(--mut)}
+.dt .rw p{font-size:calc(var(--u)*1.02);line-height:1.5;color:var(--fg2);margin:0}
+.dt .rw p b{font-weight:500;color:var(--fg)}
+.dt .rw.bad h4{color:#ff8a8a}
+.take{margin-top:calc(var(--u)*1);border-left:3px solid var(--pri);padding:calc(var(--u)*.2) 0 calc(var(--u)*.2) calc(var(--u)*1.4);font:400 calc(var(--u)*1.9)/1.3 var(--f-serif);letter-spacing:-.01em;color:var(--fg)}
+
+/* ===== S13 split ===== */
+.s13{grid-template-columns:1fr calc(var(--u)*38)}
+.s13 .l{padding:calc(var(--u)*6.4) calc(var(--u)*4) calc(var(--u)*3.6) calc(var(--u)*5.2);display:flex;flex-direction:column}
+.roles{margin-top:calc(var(--u)*2);display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.ro{display:grid;grid-template-columns:calc(var(--u)*5.4) 1fr;gap:calc(var(--u)*1.6);border-top:1px solid var(--ln2);padding-top:calc(var(--u)*1.3)}
+.ro .k{font:500 calc(var(--u)*.85)/1.3 var(--f-mono);letter-spacing:.1em;color:var(--c)}
+.ro h3{font:400 calc(var(--u)*1.8)/1.15 var(--f-serif);margin:0 0 calc(var(--u)*.6);color:var(--fg)}
+.ro p{font-size:calc(var(--u)*1.1);line-height:1.5;color:var(--fg2);margin:0}
+.ro .chips{margin-top:calc(var(--u)*.2)}
+.ro .chip{font:500 calc(var(--u)*.98)/1 var(--f-sans);border-color:var(--ln2);color:var(--fg);background:var(--paper);white-space:normal}
+.s13 .r{background:var(--dk);color:#faf9f5;padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6) calc(var(--u)*3.6);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);--fg:#faf9f5;--fg2:#d6d2c9;--mut:#a09d96;--ln:rgba(250,249,245,.16);--ac:var(--pri)}
+.repo{border:1px solid var(--ln);border-radius:calc(var(--u)*1.2);overflow:hidden;background:var(--dk2)}
+.repo .bar{padding:calc(var(--u)*1.1) calc(var(--u)*1.6);border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center;font:500 calc(var(--u)*1) var(--f-mono)}
+.repo .bar span{font-size:calc(var(--u)*.85);border:1px solid var(--tl);color:var(--tl);padding:calc(var(--u)*.3) calc(var(--u)*.8);border-radius:9999px}
+.repo .qr{display:block;padding:calc(var(--u)*2);background:#faf9f5;margin:calc(var(--u)*1.8) auto calc(var(--u)*1.2);width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:calc(var(--u)*1);transition:translate .25s var(--e)}
+.repo .qr:hover{translate:0 -2px}.repo .qr:active{translate:0 1px}
+.repo .qr svg{width:100%;height:100%;display:block}
+.repo .u{text-align:center;font:500 calc(var(--u)*1.15) var(--f-mono);color:var(--fg);margin-bottom:calc(var(--u)*1.6)}
+.repo .u+.btn{margin:0 auto calc(var(--u)*1.8);display:flex;width:max-content}
+.facts13{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.facts13 li{font-size:calc(var(--u)*1.08);line-height:1.45;color:var(--fg2);padding-left:calc(var(--u)*1.6);position:relative}
+.facts13 li::before{content:'';position:absolute;left:0;top:.5em;width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:var(--tl)}
+
+/* ===== S14 dual field ===== */
+.s14{padding:calc(var(--u)*6.4) 0 0}
+.s14 .hdr,.s14 .rt{padding:0 calc(var(--u)*5.2)}
+.rt{margin-top:calc(var(--u)*1.6);height:calc(var(--u)*4.4)}
+.rt svg{width:100%;height:100%;overflow:visible}
+.rt text{font:500 11px var(--f-mono);fill:#141413}
+.rt .trk{fill:none;stroke:var(--ac);stroke-width:2}
+.rt .gl{offset-path:path('M14 22 C100 4 160 40 245 22 S400 4 477 22 S640 40 708 22 H882');animation:rp 6s linear infinite}
+@keyframes rp{from{offset-distance:0%}to{offset-distance:100%}}
+.fields{flex:1;position:relative;margin-top:calc(var(--u)*1.4);min-height:0}
+.fields::before,.fields::after{content:'';position:absolute;top:0;bottom:0;width:50%}
+.fields::before{left:0;background:var(--paper);border-top:1px solid var(--ln2)}
+.fields::after{right:0;background:var(--dk)}
+.g4{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr;gap:calc(var(--u)*1.4) calc(var(--u)*3);padding:calc(var(--u)*2.4) calc(var(--u)*5.2) calc(var(--u)*3.6);height:100%}
+.g4 .fl{grid-column:span 2;font:500 calc(var(--u)*.95) var(--f-mono);letter-spacing:.14em;color:var(--ac);display:flex;align-items:center;gap:calc(var(--u)*.8)}
+.g4 .fl.dk{color:var(--pri)}
+.g4 .fl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
+.it14{border-top:1px solid var(--ln2);padding-top:calc(var(--u)*1.4)}
+.it14.dk{border-top-color:rgba(250,249,245,.22);color:#faf9f5}
+.it14 .no{font:500 calc(var(--u)*.95) var(--f-mono);color:var(--ac)}
+.it14.dk .no{color:var(--pri)}
+.it14 h3{font:400 calc(var(--u)*1.75)/1.18 var(--f-serif);letter-spacing:-.01em;margin:calc(var(--u)*.7) 0 calc(var(--u)*.8)}
+.it14 p{font-size:calc(var(--u)*1.1);line-height:1.55;margin:0;color:var(--fg2)}
+.it14.dk p{color:#d6d2c9}
+
+/* ===== S15 finale ===== */
+.s15{justify-content:flex-start}
+.fin0{display:flex;flex-direction:column;flex:1;min-height:0;transition:opacity .6s var(--e),translate .6s var(--e)}
+.s15 .ft2{font:400 calc(var(--u)*5.6)/1.05 var(--f-serif);letter-spacing:-.035em;max-width:calc(var(--u)*84);margin:calc(var(--u)*1.6) 0 0;color:var(--fg)}
+.s15 .sb2{font-size:calc(var(--u)*1.7);line-height:1.5;color:var(--fg2);margin:calc(var(--u)*1.8) 0 0;max-width:calc(var(--u)*62)}
+.s15 .kpis{margin-top:auto}
+.s15 .cta{display:flex;gap:calc(var(--u)*1.2);align-items:center;margin-top:calc(var(--u)*2.2)}
+.s15 .foot{margin-top:calc(var(--u)*1.8);border-top:1px solid var(--ln);padding-top:calc(var(--u)*1.1);font:400 calc(var(--u)*1)/1.5 var(--f-mono);color:var(--mut)}
+.wall{position:absolute;left:calc(var(--u)*5.2);right:calc(var(--u)*5.2);top:calc(var(--u)*6.4);bottom:calc(var(--u)*3.6);opacity:0;visibility:hidden;translate:0 calc(var(--u)*2);transition:opacity .6s var(--e),translate .6s var(--e),visibility 0s .6s;display:flex;flex-direction:column}
+.s15 [data-s="1"].act{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.s15 [data-s="0"]:not(.act){opacity:0;visibility:hidden;translate:0 calc(var(--u)*-2);pointer-events:none;transition:opacity .5s var(--e),translate .5s var(--e),visibility 0s .5s}
+.wall h2{font:400 calc(var(--u)*3.2)/1.1 var(--f-serif);letter-spacing:-.025em;margin:calc(var(--u)*1.1) 0 0}
+.wg{margin-top:calc(var(--u)*2.4);display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--u)*1.2)}
+.wc{height:calc(var(--u)*14);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.1) calc(var(--u)*1.2);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;border:1px solid var(--ln2);background:var(--tb);color:var(--tf);transition:translate .25s var(--e),border-color .25s}
+.wc:hover{translate:0 -2px;border-color:var(--pri)}.wc:active{translate:0 1px}
+.wc[data-tone=paper]{--tb:#faf9f5;--tf:#141413}.wc[data-tone=vivid]{--tb:#efe9de;--tf:#141413}
+.wc[data-tone=dark],.wc[data-tone=opener]{--tb:#252320;--tf:#faf9f5}
+.wc .n{font:500 calc(var(--u)*.95) var(--f-mono);color:var(--pri-act)}
+.wc[data-tone=dark] .n,.wc[data-tone=opener] .n{color:var(--pri)}
+.wc b{font:400 calc(var(--u)*1.35)/1.2 var(--f-serif);letter-spacing:-.01em}
+.wc small{font:400 calc(var(--u)*.72) var(--f-mono);opacity:.65}
+.s15[data-step="1"] .wc{animation:drop .9s var(--pop) backwards;animation-delay:calc(var(--i)*.07s)}
+@keyframes drop{from{opacity:0;translate:0 calc(var(--u)*-26)}}
+.wall .wf{margin-top:auto;display:flex;gap:calc(var(--u)*1.2);align-items:center;justify-content:space-between;font:400 calc(var(--u)*1) var(--f-mono);color:var(--mut)}
+</style>
+</head>
+<body data-th="warm">
+<div id="stage" aria-live="polite">
+<div id="slides">
+
+<style>
+.s8 .scr{font-size:calc(var(--u)*1.25)}
+.s8 .tile b{font-size:calc(var(--u)*1.25)}.s8 .tile small{font-size:calc(var(--u)*1)}
+.s8 .ocrt{font-size:calc(var(--u)*1.4)}.s8 .pnl .t{font-size:calc(var(--u)*.95)}.s8 .pill{font-size:calc(var(--u)*1)}
+.s8 .duo{align-items:start}.s8 .ps .it{font-size:calc(var(--u)*1.3)}.s8 .fr{font-size:calc(var(--u)*1.1)}
+</style>
+<style>
+.s11 .md{height:calc(var(--u)*31)}
+.s14 .it14 h3{font-size:calc(var(--u)*2.3)}.s14 .it14 p{font-size:calc(var(--u)*1.35)}.s14 .it14{padding-top:calc(var(--u)*1.8)}
+</style>
+
+
+<!-- ============ SLIDE 01 ============ -->
+<section class="sc t-opener s1" id="s01" data-tone="opener" data-arch="A1 · Cinematic Opener" data-title="StudyCheck AI" data-short="Trang bìa" data-k="91% bắt lỗi SGK · 94% câu hỏi đúng đáp án · 27s xử lý tối đa 3 trang">
+  <div class="bg" style="--gx:58%;--gy:4%"></div>
+  <div class="slot" data-slot="Ảnh nền trang bìa (tùy chọn)"></div>
+  <div class="stamp"><div><b>KHKT</b>2026–2027</div></div>
+  <div class="main">
+    <div>
+      <div class="ey rv" data-ed="Eyebrow">SỞ GD&amp;ĐT GIA LAI · THPT SỐ 1 PHÙ MỸ · KHKT 2026–2027</div>
+      <h1 class="tt hd" data-ed="Tên đề tài">StudyCheck AI</h1>
+      <p class="sub wr" data-ed="Phụ đề">Hệ thống hỗ trợ kiểm định chất lượng tài liệu học tập &amp; tự động xây dựng câu hỏi trắc nghiệm theo SGK GDPT 2018</p>
+      <p class="meta rv" style="--d:1.1" data-ed="Thông tin tác giả">Lĩnh vực: CNTT · Tác giả: Phan Nguyên Lộc &amp; Huỳnh Tuấn Khang (Lớp 10A1) · 11/2026</p>
+    </div>
+    <svg class="prism rz" style="--d:.5" viewBox="0 0 440 320" role="img" aria-label="Cổng lăng kính kiểm định 3 tầng: OCR, RAG, VERIFY">
+      <defs><linearGradient id="pgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cc785c" stop-opacity=".42"/><stop offset="1" stop-color="#5db8a6" stop-opacity=".14"/></linearGradient></defs>
+      <rect x="8" y="120" width="64" height="84" rx="6" style="fill:none;stroke:var(--fg2);stroke-width:1.5"/>
+      <path d="M22 142 H58 M22 156 H58 M22 170 H48 M22 184 H54" style="fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round"/>
+      <path class="lp" d="M72 162 H150" style="fill:none;stroke:#faf9f5;stroke-width:2;stroke-dasharray:4 8;animation:flow 1.2s linear infinite"/>
+      <polygon points="150,162 240,64 240,260" style="fill:url(#pgr);stroke:var(--fg2);stroke-width:1.5;stroke-linejoin:round"/>
+      <path d="M150 162 L240 162" style="stroke:var(--mut);stroke-width:1;stroke-dasharray:2 5"/>
+      <g style="fill:none;stroke-width:2;stroke-linecap:round">
+        <path class="lp" d="M240 118 L350 66" style="stroke:#cc785c;stroke-dasharray:5 9;animation:flow 1.4s linear infinite"/>
+        <path class="lp" d="M240 162 L350 162" style="stroke:#5db8a6;stroke-dasharray:5 9;animation:flow 1.4s linear infinite .2s"/>
+        <path class="lp" d="M240 206 L350 258" style="stroke:#e8a55a;stroke-dasharray:5 9;animation:flow 1.4s linear infinite .4s"/>
+      </g>
+      <circle cx="352" cy="66" r="6" fill="#cc785c"/><circle cx="352" cy="162" r="6" fill="#5db8a6"/><circle cx="352" cy="258" r="6" fill="#e8a55a"/>
+      <text x="366" y="62">OCR</text><text x="366" y="158">RAG</text><text x="366" y="254">VERIFY</text>
+      <text class="sm" x="366" y="78">TẦNG 1</text><text class="sm" x="366" y="174">TẦNG 2</text><text class="sm" x="366" y="270">TẦNG 3</text>
+    </svg>
+  </div>
+  <div class="kpis rv" style="--d:1.2">
+    <div class="kpi"><b><span class="cu" data-to="91">91</span><i>%</i></b><span data-ed="KPI 1">Bắt lỗi SGK 2018 · vượt mục tiêu ≥ 85%</span></div>
+    <div class="kpi"><b><span class="cu" data-to="94">94</span><i>%</i></b><span data-ed="KPI 2">Câu hỏi đúng đáp án · vượt mục tiêu ≥ 90%</span></div>
+    <div class="kpi"><b><span class="cu" data-to="27">27</span><i>s</i></b><span data-ed="KPI 3">Xử lý tối đa 3 trang · ngưỡng ≤ 30s</span></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 02 ============ -->
+<section class="sc sp s2 t-paper" id="s02" data-tone="paper" data-arch="A11 · Statement" data-title="Thực trạng & Khoảng trống" data-short="Thực trạng & Khoảng trống" data-k="Thiếu kiểm định SGK trước luyện đề — từ vở ghi dễ sai đến chu trình khép kín AI">
+  <div class="bg" style="--gx:20%;--gy:60%"></div>
+  <div class="l">
+    <div class="ey rv" data-ed="Eyebrow">ĐẶT VẤN ĐỀ</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Thực trạng &amp; Khoảng trống</h2>
+    <p class="q hd" data-ed="Thông điệp chính">“Thiếu kiểm định SGK trước luyện đề.”</p>
+    <p class="cap rv" style="--d:1" data-ed="Chú thích">Từ vở ghi dễ sai đến chu trình khép kín AI</p>
+  </div>
+  <div class="r">
+    <div class="lk rl" style="--d:.5"><div class="nd">01</div><div><div class="tag">NGUYÊN NHÂN</div><h3 data-ed="Vấn đề 1">Vở ghi, đề cương dễ sai nền</h3><p data-ed="Mô tả 1">Sai nền, thiếu điều kiện, nhầm công thức.</p></div></div>
+    <div class="lk rl" style="--d:.65"><div class="nd">02</div><div><div class="tag">HỆ QUẢ</div><h3 data-ed="Vấn đề 2">Tự rà soát thủ công tốn công</h3><p data-ed="Mô tả 2">Đối chiếu từng trang SGK chậm, khó tự tạo đề theo lỗ hổng.</p></div></div>
+    <div class="lk rl" style="--d:.8"><div class="nd">03</div><div><div class="tag">KHOẢNG TRỐNG</div><h3 data-ed="Vấn đề 3">Các nền tảng hiện tại còn rời rạc</h3><p data-ed="Mô tả 3">Quizizz, Quizlet, Moodle, Azota, OLM mạnh về làm bài và thẻ nhớ nhưng chưa kiểm định tài liệu theo SGK GDPT 2018.</p></div></div>
+    <div class="lk fin rl" style="--d:.95"><div class="nd">04</div><div><div class="tag">GIẢI PHÁP</div><h3 data-ed="Vấn đề 4">Chu trình StudyCheck AI</h3><p data-ed="Mô tả 4">Kiểm định SGK GDPT 2018 → Sinh câu thích ứng → Thi thử 2025 → Đua Top.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 03 ============ -->
+<section class="sc sp s3 t-vivid" id="s03" data-tone="vivid" data-arch="A2 · Split Panel" data-title="Mục tiêu & Phạm vi 10 môn THPT" data-short="Mục tiêu & Phạm vi" data-k="Web & Mobile thống nhất cho 10 môn THPT · thử nghiệm 20 lượt / 4 định dạng">
+  <div class="bg"></div>
+  <div class="l">
+    <div class="ey rv" data-ed="Eyebrow">MỤC TIÊU</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Mục tiêu &amp; Phạm vi 10 môn THPT</h2>
+    <div class="big">
+      <div class="n10 rz" style="--d:.4" aria-label="10 môn">10</div>
+      <p class="lead rv" style="--d:.6" data-ed="Tổng quan">Web &amp; Mobile thống nhất cho 10 môn: Toán, Lý, Hóa, Sinh, Văn, Sử, Địa, Anh, Tin, GDKT&amp;PL · Thử nghiệm 20 lượt / 4 định dạng (10–20 HS, 30–50 trang)</p>
+    </div>
+    <div class="mx lp rv" style="--d:.8" role="list" aria-label="Ma trận 10 môn học">
+      <div style="--c:#b5654a" role="listitem"><small>01</small><i>∑x</i><b>Toán</b></div>
+      <div style="--c:#27796a" role="listitem"><small>02</small><i>F=ma</i><b>Lý</b></div>
+      <div style="--c:#a8701a" role="listitem"><small>03</small><i>H₂O</i><b>Hóa</b></div>
+      <div style="--c:#3b6fd4" role="listitem"><small>04</small><i>DNA</i><b>Sinh</b></div>
+      <div style="--c:#3f8f55" role="listitem"><small>05</small><i>“ ”</i><b>Văn</b></div>
+      <div style="--c:#b5654a" role="listitem"><small>06</small><i>BC/AD</i><b>Sử</b></div>
+      <div style="--c:#27796a" role="listitem"><small>07</small><i>°N</i><b>Địa</b></div>
+      <div style="--c:#a8701a" role="listitem"><small>08</small><i>ABC</i><b>Anh</b></div>
+      <div style="--c:#3b6fd4" role="listitem"><small>09</small><i>&lt;/&gt;</i><b>Tin</b></div>
+      <div style="--c:#3f8f55" role="listitem"><small>10</small><i>§</i><b>GDKT&amp;PL</b></div>
+    </div>
+  </div>
+  <div class="r">
+    <div class="pl rv" style="--d:.5"><div class="no">01</div><h3 data-ed="Trụ cột 1">Kiểm định theo SGK GDPT 2018</h3><p data-ed="Mô tả trụ cột 1">Tải ảnh vở, PDF, DOCX đối chiếu SGK, chỉ rõ lỗi sai và ý thiếu.</p></div>
+    <div class="pl rv" style="--d:.62"><div class="no">02</div><h3 data-ed="Trụ cột 2">Tạo ABCD, Flashcard 3D &amp; lưu kho</h3><p data-ed="Mô tả trụ cột 2">Tự động sinh trắc nghiệm, thẻ nhớ 3D và lưu lịch sử tái sử dụng.</p></div>
+    <div class="pl rv" style="--d:.74"><div class="no">03</div><h3 data-ed="Trụ cột 3">Thi thử 3 phần chuẩn 2025</h3><p data-ed="Mô tả trụ cột 3">Đề giữa kỳ và cuối kỳ gồm ABCD, Đúng/Sai lũy tiến và Trả lời ngắn.</p></div>
+    <div class="pl rv" style="--d:.86"><div class="no">04</div><h3 data-ed="Trụ cột 4">Đua Top Khối 10–12 &amp; Toàn trường</h3><p data-ed="Mô tả trụ cột 4">Bảng xếp hạng minh bạch theo 10 môn học.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 04 ============ -->
+<section class="sc t-dark s4" id="s04" data-tone="dark" data-arch="A13 · Process" data-title="4 Trụ cột AI & Thiết kế 6 bước" data-short="Trụ cột AI & 6 bước" data-k="4 trụ cột AI và quy trình thiết kế 6 bước: Khảo sát → UI/UX → OCR & Pipeline AI → Kho đề & Đua Top → Kiểm thử → Hiệu chỉnh">
+  <div class="bg" style="--gx:70%;--gy:-20%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">CƠ SỞ LÝ THUYẾT &amp; QUY TRÌNH</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">4 Trụ cột AI &amp; Thiết kế 6 bước</h2>
+  </div>
+  <div class="pil">
+    <div class="pi rv" style="--d:.4"><div class="no">01</div><h3 data-ed="Trụ cột 1">OCR đa mô hình (Vision AI)</h3><p data-ed="Mô tả 1">Vở viết tay/scan → văn bản và công thức.</p></div>
+    <div class="pi rv" style="--d:.5"><div class="no">02</div><h3 data-ed="Trụ cột 2">NLP chuẩn hóa Unicode NFC</h3><p data-ed="Mô tả 2">Tách mệnh đề, nhận diện công thức Toán/Lý/Hóa.</p></div>
+    <div class="pi rv" style="--d:.6"><div class="no">03</div><h3 data-ed="Trụ cột 3">LLM &amp; RAG theo SGK GDPT 2018</h3><p data-ed="Mô tả 3">Truy xuất môn–lớp–chương đối chiếu và sinh câu.</p></div>
+    <div class="pi rv" style="--d:.7"><div class="no">04</div><h3 data-ed="Trụ cột 4">Lọc trùng &amp; Ôn lặp 1–3–7–14 ngày</h3><p data-ed="Mô tả 4">Cân bằng nhiễu và 105 unit tests.</p></div>
+  </div>
+  <div class="proc">
+    <div class="rail"></div>
+    <div class="tv lp"></div>
+    <div class="pr">
+      <div class="st rv" style="--d:.7;--i:0"><div class="nd">1</div><small>BƯỚC 1</small><h4 data-ed="Bước 1">Khảo sát</h4></div>
+      <div class="st rv" style="--d:.8;--i:1"><div class="nd">2</div><small>BƯỚC 2</small><h4 data-ed="Bước 2">UI/UX</h4></div>
+      <div class="st rv" style="--d:.9;--i:2"><div class="nd">3</div><small>BƯỚC 3</small><h4 data-ed="Bước 3">OCR &amp; Pipeline AI</h4></div>
+      <div class="st rv" style="--d:1;--i:3"><div class="nd">4</div><small>BƯỚC 4</small><h4 data-ed="Bước 4">Kho đề &amp; Đua Top</h4></div>
+      <div class="st rv" style="--d:1.1;--i:4"><div class="nd">5</div><small>BƯỚC 5</small><h4 data-ed="Bước 5">Kiểm thử (20 lượt + 105 tests)</h4></div>
+      <div class="st rv" style="--d:1.2;--i:5"><div class="nd">6</div><small>BƯỚC 6</small><h4 data-ed="Bước 6">Hiệu chỉnh</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 05 ============ -->
+<section class="sc t-dark s5" id="s05" data-tone="dark" data-arch="A3 · Hinged Panels" data-title="Kiến trúc 3 lớp & Công nghệ mã nguồn" data-short="Kiến trúc 3 lớp" data-k="React 19, Node/Express, Firebase & 3 AI miễn phí dự phòng chéo">
+  <div class="bg" style="--gx:10%;--gy:-30%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">KIẾN TRÚC HỆ THỐNG</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Kiến trúc 3 lớp &amp; Công nghệ mã nguồn</h2>
+    <p class="sub rv" style="--d:.5" data-ed="Phụ đề">React 19, Node/Express, Firebase &amp; 3 AI miễn phí dự phòng chéo</p>
+  </div>
+  <div class="arch">
+    <div class="pn" style="--i:0;--tc:#5db8a6"><div class="tier">TẦNG 1 · CLIENT</div><h3>Frontend</h3>
+      <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Vite 8</span><span class="chip">Tailwind CSS v4</span><span class="chip">MathText/LaTeX</span></div>
+      <p>Giao diện Việt hóa, Web &amp; Mobile thống nhất.</p><span class="arw lp" style="--i:0">→</span></div>
+    <div class="pn" style="--i:1;--tc:#e8a55a"><div class="tier">TẦNG 2 · TÀI LIỆU</div><h3>Xử lý tài liệu</h3>
+      <div class="chips"><span class="chip">pdfjs-dist</span><span class="chip">mammoth</span><span class="chip">docx</span><span class="chip">write-excel-file</span></div>
+      <p>Đọc PDF, render trang scan, đọc DOCX, xuất Word/Excel.</p><span class="arw lp" style="--i:1">→</span></div>
+    <div class="pn" style="--i:2;--tc:#cc785c"><div class="tier">TẦNG 3 · BACKEND / SSE</div><h3>Server &amp; luồng tiến trình</h3>
+      <div class="chips"><span class="chip">Node/Express</span><span class="chip">Vercel Serverless</span><span class="chip">SSE</span></div>
+      <p>Stream tiến trình real-time về giao diện.</p><span class="arw lp" style="--i:2">→</span></div>
+    <div class="pn" style="--i:3;--tc:#5db8a6"><div class="tier">TẦNG 4 · CLOUD</div><h3>Firebase</h3>
+      <div class="chips"><span class="chip">Auth</span><span class="chip">Cloud Firestore</span><span class="chip">firestore.rules</span></div>
+      <p>firestore.rules chặt chẽ cho dữ liệu người dùng.</p><span class="arw lp" style="--i:3">→</span></div>
+    <div class="pn" style="--i:4;--tc:#e8a55a"><div class="tier">TẦNG 5 · 3 AI &amp; BẢO MẬT</div><h3>3 AI &amp; Bảo mật</h3>
+      <div class="chips"><span class="chip">Mistral AI</span><span class="chip">Groq</span><span class="chip">Cloudflare Workers AI</span><span class="chip">AES-256-GCM</span></div>
+      <svg class="mini" viewBox="0 0 120 40" aria-hidden="true"><g style="fill:none;stroke-width:1.4;stroke:#e8a55a"><path class="lp" d="M8 20 C40 20 50 6 108 6" style="stroke-dasharray:3 5;animation:flow 1.3s linear infinite"/><path class="lp" d="M8 20 H108" style="stroke-dasharray:3 5;animation:flow 1.3s linear infinite .2s"/><path class="lp" d="M8 20 C40 20 50 34 108 34" style="stroke-dasharray:3 5;animation:flow 1.3s linear infinite .4s"/></g><circle cx="6" cy="20" r="4" fill="#faf9f5"/><circle cx="110" cy="6" r="3.5" fill="#cc785c"/><circle cx="110" cy="20" r="3.5" fill="#5db8a6"/><circle cx="110" cy="34" r="3.5" fill="#e8a55a"/></svg>
+      <p>3 AI miễn phí dự phòng chéo · chống SSRF/rate-limit · 105 Unit Tests.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 06 ============ -->
+<section class="sc t-paper s6" id="s06" data-tone="paper" data-arch="A10 · Stat Moment" data-title="Kiểm soát đầu vào & Mục tiêu hiệu suất" data-short="Đầu vào & Hiệu suất" data-k="Ảnh ≤ 5 MB · Tài liệu ≤ 4 MB · Trang chủ ≤ 3s · Xử lý ≤ 30s">
+  <div class="bg" style="--gx:75%;--gy:-30%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">ĐẦU VÀO &amp; TỐC ĐỘ</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Kiểm soát đầu vào &amp; Mục tiêu hiệu suất</h2>
+  </div>
+  <div class="strip rv" style="--d:.5">
+    <div class="cp" style="--c:#b5654a"><div class="k">ĐẦU VÀO · 01</div><h3 data-ed="Mục 1">Ảnh</h3>
+      <div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44"/><circle class="dr" pathLength="1" cx="50" cy="50" r="44" style="stroke:var(--c);--d:.6"/></svg><div class="v"><small>≤</small><b class="cu" data-to="5">5</b><em>MB</em></div></div>
+      <p data-ed="Mô tả 1">JPG/PNG/WEBP, nén khoảng 900 KB, chia lô tối đa 4 ảnh / 2,6 MB.</p></div>
+    <div class="cp" style="--c:#27796a"><div class="k">ĐẦU VÀO · 02</div><h3 data-ed="Mục 2">Tài liệu</h3>
+      <div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44"/><circle class="dr" pathLength="1" cx="50" cy="50" r="44" style="stroke:var(--c);--d:.75"/></svg><div class="v"><small>≤</small><b class="cu" data-to="4">4</b><em>MB</em></div></div>
+      <p data-ed="Mô tả 2">PDF/DOCX giữ nguyên thứ tự, PDF scan tự render để quét OCR.</p></div>
+    <div class="cp" style="--c:#a8701a"><div class="k">TỐC ĐỘ · 03</div><h3 data-ed="Mục 3">Trang chủ</h3>
+      <div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44"/><circle class="dr" pathLength="1" cx="50" cy="50" r="44" style="stroke:var(--c);--d:.9"/></svg><div class="v"><small>≤</small><b class="cu" data-to="3">3</b><em>giây</em></div></div>
+      <p data-ed="Mô tả 3">UI ≤ 1s, tự nhận diện môn học và khối lớp từ trang đầu.</p></div>
+    <div class="cp" style="--c:#3b6fd4"><div class="k">TỐC ĐỘ · 04</div><h3 data-ed="Mục 4">Xử lý</h3>
+      <div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44"/><circle class="dr" pathLength="1" cx="50" cy="50" r="44" style="stroke:var(--c);--d:1.05"/></svg><div class="v"><small>≤</small><b class="cu" data-to="30">30</b><em>giây</em></div></div>
+      <p data-ed="Mô tả 4">1–3 trang; 4–10 trang ≤ 90 giây.</p></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 07 ============ -->
+<section class="sc t-dark s7" id="s07" data-tone="dark" data-arch="A9 · Unrolling Doc" data-title="Kiểm định toàn ngữ cảnh 3 tầng" data-short="Kiểm định 3 tầng" data-k="Ngưỡng 1.500 từ: 1 API toàn ngữ cảnh hoặc 2 API + hợp nhất, sau đó Verifier thứ 3 xác minh trích dẫn">
+  <div class="bg" style="--gx:50%;--gy:-40%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">ĐIỂM SÁNG KỸ THUẬT</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Kiểm định toàn ngữ cảnh 3 tầng</h2>
+  </div>
+  <div class="row">
+    <p class="q rv" style="--d:.4" data-ed="Thông điệp chính">“Chấm toàn ngữ cảnh + Đối soát chéo 3 tầng.”</p>
+    <div class="facts rv" style="--d:.55">
+      <div><b>1.500 từ</b>Ngưỡng chuyển tầng</div>
+      <div><b>2 API</b>độc lập + Hợp nhất</div>
+      <div><b>Verifier</b>thứ 3 &amp; Cache đồng nhất</div>
+    </div>
+  </div>
+  <div class="bp">
+    <div class="roll"></div>
+    <svg class="con" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M30.3 50 C32.3 50 32.3 25 34.3 25"/><path d="M30.3 50 C32.3 50 32.3 75 34.3 75"/>
+      <path d="M66 25 C68 25 68 50 70.1 50"/><path d="M66 75 C68 75 68 50 70.1 50"/>
+    </svg>
+    <div class="bc"><div class="no">01</div><h3 data-ed="Tầng 1">Tầng 1: Trích xuất &amp; Duyệt OCR</h3><p data-ed="Mô tả tầng 1">Đọc PDF/DOCX hoặc OCR Groq/Cloudflare/Mistral Vision + màn sửa chữ mờ.</p></div>
+    <div class="mid">
+      <div class="bc"><div class="no">02</div><h3 data-ed="Tầng 2">Tầng 2 (&lt; 1.500 từ): 1 API toàn ngữ cảnh</h3><p data-ed="Mô tả tầng 2">Đọc liền mạch toàn bài làm, tránh báo sai oan khi điều kiện đã nêu ở trên.</p></div>
+      <div class="bc"><div class="no">03</div><h3 data-ed="Tầng 2+">Tầng 2+ (≥ 1.500 từ): 2 API + Hợp nhất</h3><p data-ed="Mô tả tầng 2+">2 API khác nhà cung cấp cùng chấm song song rồi hợp nhất kết quả.</p></div>
+    </div>
+    <div class="bc"><div class="no">04</div><h3 data-ed="Tầng 3">Tầng 3: Cross-Provider Verifier &amp; Cache</h3><p data-ed="Mô tả tầng 3">API thứ 3 xác minh trích dẫn; chữ ký chuẩn hóa đảm bảo Determinism.</p></div>
+    <div class="thr">1.500 từ</div>
+  </div>
+</section>
+
+
+<!-- ============ SLIDE 08 ============ -->
+<section class="sc t-paper s8" id="s08" data-tone="paper" data-steps="4" data-arch="A7 · Step-Through" data-title="Trang chủ & Tải tài liệu Việt hóa" data-short="Giao diện & Tải tài liệu" data-k="4 bước giao diện: Trang chủ → Kéo thả & Camera → Tiến trình 5 bước AI → Rà soát OCR song song ảnh gốc">
+  <div class="bg" style="--gx:30%;--gy:-30%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">TRẢI NGHIỆM GIAO DIỆN</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Trang chủ &amp; Tải tài liệu Việt hóa</h2>
+    <div class="stp rv" style="--d:.5">
+      <button class="sb act" data-s="0"><div class="no">01</div><h3 data-ed="Bước 1">Trang chủ 4 trụ cột (Hình 3.1)</h3><p data-ed="Mô tả bước 1">Mẫu kiểm chứng tương tác, preview phòng thi 2025 và đánh giá real-time.</p></button>
+      <button class="sb" data-s="1"><div class="no">02</div><h3 data-ed="Bước 2">Kéo thả &amp; Camera Mobile (Hình 3.2)</h3><p data-ed="Mô tả bước 2">Chọn PDF, DOCX, nhiều ảnh hoặc chụp trực tiếp trang vở.</p></button>
+      <button class="sb" data-s="2"><div class="no">03</div><h3 data-ed="Bước 3">Thanh tiến trình 5 bước AI</h3><p data-ed="Mô tả bước 3">Hiển thị minh bạch từng công đoạn trích xuất, phân tích ngữ cảnh và đối chiếu SGK.</p></button>
+      <button class="sb" data-s="3"><div class="no">04</div><h3 data-ed="Bước 4">Rà soát OCR song song ảnh gốc</h3><p data-ed="Mô tả bước 4">Bên trái phóng to ảnh gốc/PDF; bên phải sửa văn bản và công thức trước chấm.</p></button>
+    </div>
+  </div>
+  <div class="win rz" style="--d:.4">
+    <div class="bar"><i></i><i></i><i></i>&nbsp;STUDYCHECK AI<span data-s="0">HÌNH 3.1</span><span data-s="1">HÌNH 3.2</span><span data-s="2">TIẾN TRÌNH 5 BƯỚC</span><span data-s="3">RÀ SOÁT OCR</span></div>
+    <div class="scr act" data-s="0">
+      <div class="mh"><b>StudyCheck AI</b><div><span class="pill on2">Trang chủ</span><span class="pill">Kiểm định</span><span class="pill">Thi thử</span><span class="pill">Đua Top</span></div></div>
+      <div class="tiles">
+        <div class="tile" style="--c:#cc785c"><i></i><b>Kiểm định SGK</b><small>Ảnh, PDF, DOCX</small></div>
+        <div class="tile" style="--c:#5db8a6"><i></i><b>Trắc nghiệm &amp; Flashcard</b><small>ABCD, thẻ nhớ 3D</small></div>
+        <div class="tile" style="--c:#e8a55a"><i></i><b>Thi thử 2025</b><small>3 phần chuẩn</small></div>
+        <div class="tile" style="--c:#3B82F6"><i></i><b>Đua Top</b><small>Khối 10–12</small></div>
+      </div>
+      <div class="duo">
+        <div class="pnl"><div class="t">MẪU KIỂM CHỨNG TƯƠNG TÁC</div><div class="ocrt">Nếu <span class="mk">Δ &lt; 0</span> thì phương trình có nghiệm kép.</div><div class="t">→ Sai kiến thức · cần sửa</div></div>
+        <div class="pnl"><div class="t">PREVIEW PHÒNG THI 2025</div><div style="display:flex;gap:calc(var(--u)*.6);flex-wrap:wrap"><span class="pill">I · ABCD</span><span class="pill">II · Đúng/Sai</span><span class="pill">III · Trả lời ngắn</span></div><div class="t">ĐÁNH GIÁ REAL-TIME</div><div class="stripe lp"></div></div>
+      </div>
+    </div>
+    <div class="scr" data-s="1">
+      <div class="drop"><b>Kéo thả PDF, DOCX hoặc nhiều ảnh</b><div class="row"><span class="btn pri" style="min-height:calc(var(--u)*3.2)">Chọn tệp</span><span class="btn" style="min-height:calc(var(--u)*3.2);color:#faf9f5;border-color:rgba(250,249,245,.3)">Chụp trang vở</span></div><span class="mono" style="font-size:calc(var(--u)*.9);color:#a09d96">ẢNH JPG/PNG/WEBP · PDF · DOCX</span></div>
+      <div class="fr"><span>vo-ghi-chuong-1.jpg</span><em>✓ Sẵn sàng</em></div>
+      <div class="fr"><span>de-cuong-on-tap.pdf</span><em>✓ Sẵn sàng</em></div>
+    </div>
+    <div class="scr" data-s="2">
+      <div class="mh"><b>Đang kiểm định tài liệu</b><span class="pill on2">SSE · real-time</span></div>
+      <div class="ps">
+        <div class="it dn"><i>1</i><span>Tải tài liệu</span><em>XONG</em></div>
+        <div class="it dn"><i>2</i><span>Trích xuất văn bản</span><em>XONG</em></div>
+        <div class="it ac"><i>3</i><span>Phân tích ngữ cảnh</span><em>ĐANG CHẠY</em></div>
+        <div class="stripe lp"></div>
+        <div class="it"><i>4</i><span>Đối chiếu SGK</span><em>CHỜ</em></div>
+        <div class="it"><i>5</i><span>Lập báo cáo</span><em>CHỜ</em></div>
+      </div>
+    </div>
+    <div class="scr" data-s="3">
+      <div class="duo" style="grid-template-columns:1fr 1fr">
+        <div class="pnl"><div class="t">ẢNH GỐC / PDF · PHÓNG TO</div>
+          <div class="orig"><span style="--w:84%"></span><span style="--w:62%"></span><span class="bl" style="--w:48%"></span><span style="--w:76%"></span><span style="--w:55%"></span></div></div>
+        <div class="pnl"><div class="t">VĂN BẢN &amp; CÔNG THỨC · SỬA TRƯỚC KHI CHẤM</div>
+          <div class="ocrt">Giải phương trình <span class="fm">x² − 5x + 6 = 0</span><br>Δ = 25 − <span class="mk">24</span> = 1<span class="caret"></span></div>
+          <span class="btn pri" style="margin-top:auto;min-height:calc(var(--u)*3.2)">Xác nhận &amp; chấm</span></div>
+      </div>
+    </div>
+    <div class="slot" data-slot="Ảnh giao diện thật thay mockup (tùy chọn)" style="top:calc(var(--u)*3.4)"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 09 ============ -->
+<section class="sc sp t-vivid s9" id="s09" data-tone="vivid" data-arch="A12 · Compare" data-title="Báo cáo kiểm định xem song song" data-short="Split Viewer" data-k="Highlight bài học sinh bên trái, 3 mức nhận định SGK bên phải, xuất báo cáo Word & Excel">
+  <div class="bg"></div>
+  <div class="lc" style="padding:calc(var(--u)*6.4) 0 calc(var(--u)*3.6) calc(var(--u)*5.2);grid-column:1">
+    <div class="ey rv" data-ed="Eyebrow">SPLIT VIEWER</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Báo cáo kiểm định xem song song</h2>
+    <div class="ft">
+      <div class="rv" style="--d:.5"><b>01</b><h3 data-ed="Tính năng 1">Trái: Highlight bài học sinh</h3><p data-ed="Mô tả 1">Neo màu trực quan ngay đúng vị trí mệnh đề trong tài liệu (ví dụ minh họa kèm công thức MathText).</p></div>
+      <div class="rv" style="--d:.6"><b>02</b><h3 data-ed="Tính năng 2">Phải: Tách 3 mức nhận định SGK</h3><p data-ed="Mô tả 2">Sai kiến thức (cần sửa) · Thiếu điều kiện (cần bổ sung) · Đúng chuẩn SGK (đạt). Khi chọn tab, highlight và nhận định thay đổi tương ứng.</p></div>
+      <div class="rv" style="--d:.7"><b>03</b><h3 data-ed="Tính năng 3">Trích chương/trang SGK &amp; không quy oan OCR</h3><p data-ed="Mô tả 3">Hiển thị công thức MathText; tách chữ mờ OCR khỏi lỗi kiến thức.</p></div>
+      <div class="rv" style="--d:.8"><b>04</b><h3 data-ed="Tính năng 4">Xuất báo cáo Word &amp; Excel</h3><p data-ed="Mô tả 4">Nút mô phỏng tải .docx và .xlsx tức thì có toast &amp; âm thanh xác nhận.</p></div>
+    </div>
+  </div>
+  <div style="padding:calc(var(--u)*6.4) calc(var(--u)*5.2) calc(var(--u)*3.6) 0;grid-column:2;display:flex;min-height:0">
+    <div class="vw rz" style="--d:.4;flex:1">
+      <div class="bar"><i></i><i></i><i></i>&nbsp;SPLIT VIEWER · BÁO CÁO KIỂM ĐỊNH<span>MATHTEXT</span></div>
+      <div class="panes">
+        <div class="pa lf">
+          <div class="lbl">BÀI LÀM HỌC SINH · VÍ DỤ MINH HỌA</div>
+          <p class="doc"><span class="hl miss" data-hl="1">Phương trình bậc hai ax² + bx + c = 0</span> có biệt thức Δ = b² − 4<span class="ocr">a</span>c. <span class="hl bad sel" data-hl="0">Nếu Δ &lt; 0 thì phương trình có nghiệm kép.</span> <span class="hl ok" data-hl="2">Nếu Δ &gt; 0 thì phương trình có hai nghiệm phân biệt.</span></p>
+          <div class="nt" style="margin-top:auto;font:400 calc(var(--u)*.9)/1.45 var(--f-mono);color:#6c6a64;border-top:1px solid #e6dfd8;padding-top:calc(var(--u)*.8)">Gạch chấm = chữ mờ OCR: tách riêng, không tính là lỗi kiến thức.</div>
+        </div>
+        <div class="pa rt">
+          <div class="lbl">NHẬN ĐỊNH ĐỐI CHIẾU SGK GDPT 2018</div>
+          <div class="tabs" role="tablist">
+            <button class="tb act" role="tab" data-tab="0" style="--c:#e26b6b"><i></i>Sai kiến thức</button>
+            <button class="tb" role="tab" data-tab="1" style="--c:#e8a55a"><i></i>Thiếu điều kiện</button>
+            <button class="tb" role="tab" data-tab="2" style="--c:#5db872"><i></i>Đúng chuẩn SGK</button>
+          </div>
+          <div class="fd act" data-fd="0" style="--c:#ff8a8a"><div class="st2">SAI KIẾN THỨC · CẦN SỬA</div><q>Nếu Δ &lt; 0 thì phương trình có nghiệm kép.</q><p>Khi Δ &lt; 0, phương trình bậc hai không có nghiệm thực; nghiệm kép chỉ xảy ra khi Δ = 0.</p><div class="src">Nguồn đối chiếu: SGK GDPT 2018 · môn – lớp – chương (kèm trang khi truy xuất được)</div></div>
+          <div class="fd" data-fd="1" style="--c:#e8a55a"><div class="st2">THIẾU ĐIỀU KIỆN · CẦN BỔ SUNG</div><q>Phương trình bậc hai ax² + bx + c = 0 …</q><p>Cần bổ sung điều kiện a ≠ 0 để đây thật sự là phương trình bậc hai.</p><div class="src">Nguồn đối chiếu: SGK GDPT 2018 · môn – lớp – chương (kèm trang khi truy xuất được)</div></div>
+          <div class="fd" data-fd="2" style="--c:#5db872"><div class="st2">ĐÚNG CHUẨN SGK · ĐẠT</div><q>Nếu Δ &gt; 0 thì phương trình có hai nghiệm phân biệt.</q><p>Khớp nội dung SGK — không cần chỉnh sửa.</p><div class="src">Nguồn đối chiếu: SGK GDPT 2018 · môn – lớp – chương (kèm trang khi truy xuất được)</div></div>
+        </div>
+      </div>
+      <div class="exp"><button class="btn" data-exp="docx">⭳ Tải .docx</button><button class="btn" data-exp="xlsx">⭳ Tải .xlsx</button><small>XUẤT BÁO CÁO</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 ============ -->
+<section class="sc t-paper s10" id="s10" data-tone="paper" data-arch="A6 · Cutout Collage" data-title="Trắc nghiệm, Câu sai 1–3–7–14 & Flashcard 3D" data-short="Trắc nghiệm & Flashcard" data-k="ABCD 5/10/15/20 câu · Ngân hàng câu sai 1–3–7–14 ngày · Flashcard 3D">
+  <div class="bg" style="--gx:5%;--gy:50%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">ÔN TẬP THÍCH ỨNG</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Trắc nghiệm, Câu sai 1–3–7–14 &amp; Flashcard 3D</h2>
+  </div>
+  <div class="blocks">
+    <div class="qz rz" style="--d:.4">
+      <h3 data-ed="Tiêu đề khối trái">Trắc nghiệm thích ứng</h3>
+      <p class="dsc" data-ed="Mô tả khối trái">Sinh ABCD 5 / 10 / 15 / 20 câu, ưu tiên lỗ hổng kiến thức &amp; vận dụng cao, tự lọc trùng, cân bằng độ dài/phương án nhiễu và sinh bù đủ số lượng.</p>
+      <div class="pk" id="pk"><button data-n="5">5</button><button data-n="10" class="act">10</button><button data-n="15">15</button><button data-n="20">20</button><small id="pkTxt">Gói 10 câu · xem trước 3 câu minh họa</small></div>
+      <p class="qq" id="qq"></p>
+      <div class="ops" id="ops"></div>
+      <div class="fb"><span id="fb">Chọn A/B/C/D để thử trả lời.</span><button class="btn" id="qNext" style="min-height:calc(var(--u)*3);color:#faf9f5;border-color:rgba(250,249,245,.3)">Câu tiếp →</button></div>
+    </div>
+    <div class="rv2 rz" style="--d:.55">
+      <h3 data-ed="Tiêu đề khối phải">Ôn tập thông minh</h3>
+      <div class="tl14" aria-label="Chu kỳ ôn 1–3–7–14 ngày"><span>1 ngày</span><span>3 ngày</span><span>7 ngày</span><span>14 ngày</span></div>
+      <ul class="bul">
+        <li data-ed="Ý 1"><b>Ngân hàng câu sai 1–3–7–14 ngày</b> — không tự xóa khi làm đúng 1 lần để tránh học tủ.</li>
+        <li data-ed="Ý 2"><b>Chế độ làm nhanh 10 câu</b> — không tốn lượt AI.</li>
+      </ul>
+      <div class="fcrow">
+        <button class="fc" id="fc" aria-label="Flashcard 3D — bấm để lật"><div class="fci"><div class="fcf fr1"><small>FLASHCARD 3D · MATHTEXT</small><b id="fcQ"></b><em>bấm để lật ↻</em></div><div class="fcf bk"><small>ĐÁP ÁN</small><b id="fcA"></b><em>tự đánh giá mức nhớ →</em></div></div></button>
+        <div class="sv"><small>TỰ ĐÁNH GIÁ</small><button data-r="Chưa nhớ">Chưa nhớ</button><button data-r="Mơ hồ">Mơ hồ</button><button data-r="Đã nhớ">Đã nhớ</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11 ============ -->
+<section class="sc t-dark s11" id="s11" data-tone="dark" data-arch="A5 · Deep-Dive Cluster" data-title="Đề chuẩn 3 phần 2025 & Đua Top" data-short="Phòng thi 2025 & Đua Top" data-k="Đề chuẩn 3 phần 2025 và Đua Top chống cày điểm ảo — nhấn từng mô-đun để mở Deep-Dive">
+  <div class="bg" style="--gx:62%;--gy:-30%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">PHÒNG THI 2025 &amp; BXH</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Đề chuẩn 3 phần 2025 &amp; Đua Top</h2>
+  </div>
+  <div class="rail rv" style="--d:.4"><span style="--i:0">PHẦN I</span><span style="--i:1">PHẦN II</span><span style="--i:2">PHẦN III</span><span style="--i:3">ĐUA TOP</span></div>
+  <div class="mods">
+    <button class="md rv" style="--d:.5" data-dd="0"><div class="big">01</div><h3 data-ed="Mô-đun 1">Phần I: ABCD (0,25đ) &amp; ExamFile</h3><p data-ed="Mô tả mô-đun 1">Đếm ngược tự nộp, tìm kiếm/phân trang, trộn mã đề 101/102/103 in PDF và nạp ExamFile JSON.</p><span class="go">NHẤN ĐỂ MỞ ↗</span></button>
+    <button class="md rv" style="--d:.6" data-dd="1"><div class="big">02</div><h3 data-ed="Mô-đun 2">Phần II: Đúng/Sai 4 ý lũy tiến</h3><p data-ed="Mô tả mô-đun 2">Điểm chuẩn Bộ GD&amp;ĐT 2025: 1 ý 0,1đ · 2 ý 0,25đ · 3 ý 0,5đ · 4 ý 1,0đ.</p><span class="go">NHẤN ĐỂ MỞ ↗</span></button>
+    <button class="md rv" style="--d:.7" data-dd="2"><div class="big">03</div><h3 data-ed="Mô-đun 3">Phần III: Trả lời ngắn thông minh</h3><p data-ed="Mô tả mô-đun 3">Tự nhận diện dấu phẩy/chấm và phân số tương đương (0,5 = 1/2).</p><span class="go">NHẤN ĐỂ MỞ ↗</span></button>
+    <button class="md rv" style="--d:.8" data-dd="3"><div class="big">04</div><h3 data-ed="Mô-đun 4">Đua Top chống cày điểm ảo</h3><p data-ed="Mô tả mô-đun 4">Max 100đ quy đổi/mã đề, chỉ cộng phần điểm cải thiện, khóa đáp án trước khi nộp và reset khi đổi khối 10–12.</p><span class="go">NHẤN ĐỂ MỞ ↗</span></button>
+  </div>
+  <div class="dd" id="dd">
+    <div class="bg2"></div>
+    <button class="btn cl" id="ddX" style="color:#faf9f5">Đóng ✕</button>
+    <div>
+      <div class="ddc" data-for="0"><div class="ey">PHẦN I · DEEP-DIVE</div><h2>ABCD (0,25đ) &amp; ExamFile</h2><p class="l">Đếm ngược tự nộp, tìm kiếm/phân trang, trộn mã đề in PDF và nạp ExamFile JSON.</p><div class="chs"><span class="cx">Mã đề 101</span><span class="cx">Mã đề 102</span><span class="cx">Mã đề 103</span><span class="eq">→</span><span class="cx" style="border-color:var(--ac);color:var(--ac)">ExamFile JSON</span></div></div>
+      <div class="ddc" data-for="1"><div class="ey">PHẦN II · DEEP-DIVE</div><h2>Đúng/Sai 4 ý lũy tiến</h2><p class="l">Điểm chuẩn Bộ GD&amp;ĐT 2025: số ý đúng càng nhiều, điểm tăng lũy tiến.</p>
+        <div class="sbar"><span>1 ý đúng</span><div><i style="--w:10%"></i></div><span>0,1đ</span></div>
+        <div class="sbar"><span>2 ý đúng</span><div><i style="--w:25%"></i></div><span>0,25đ</span></div>
+        <div class="sbar"><span>3 ý đúng</span><div><i style="--w:50%"></i></div><span>0,5đ</span></div>
+        <div class="sbar"><span>4 ý đúng</span><div><i style="--w:100%"></i></div><span>1,0đ</span></div></div>
+      <div class="ddc" data-for="2"><div class="ey">PHẦN III · DEEP-DIVE</div><h2>Trả lời ngắn thông minh</h2><p class="l">Tự nhận diện dấu phẩy/chấm và phân số tương đương.</p><div class="chs"><span class="cx">0,5</span><span class="eq">=</span><span class="cx">0.5</span><span class="eq">=</span><span class="cx" style="border-color:var(--ac);color:var(--ac)">1/2</span></div></div>
+      <div class="ddc" data-for="3"><div class="ey">ĐUA TOP · DEEP-DIVE</div><h2>Chống cày điểm ảo</h2><ul class="chk"><li>Max 100đ quy đổi trên mỗi mã đề</li><li>Chỉ cộng phần điểm cải thiện</li><li>Khóa đáp án trước khi nộp</li><li>Reset khi đổi khối 10–12</li></ul></div>
+    </div>
+    <div>
+      <div class="ddc" data-for="0"><div class="know"><small>BẠN CÓ BIẾT?</small><p>Cùng một đề có thể được trộn thành các mã đề 101/102/103 rồi in ra PDF.</p></div></div>
+      <div class="ddc" data-for="1"><div class="know"><small>BẠN CÓ BIẾT?</small><p>Đúng cả 4 ý được 1,0đ — gấp 10 lần điểm khi chỉ đúng 1 ý (0,1đ).</p></div></div>
+      <div class="ddc" data-for="2"><div class="know"><small>BẠN CÓ BIẾT?</small><p>Đáp số 0,5 và 1/2 được nhận diện là tương đương, kể cả khi gõ dấu phẩy hay dấu chấm.</p></div></div>
+      <div class="ddc" data-for="3"><div class="know"><small>BẠN CÓ BIẾT?</small><p>Vì chỉ cộng phần điểm cải thiện, làm lại nhiều lần không thể “cày” điểm ảo lên bảng xếp hạng.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 ============ -->
+<section class="sc t-dark s12" id="s12" data-tone="dark" data-arch="A10 · Stat Moment" data-title="Kết quả kiểm thử 20 lượt & 105 Unit Tests" data-short="Kết quả thực nghiệm" data-k="OCR 82% (-8% Chưa đạt) · Bắt lỗi SGK 91% · Câu đúng đáp án 94% · Max 27s · 105/105 Unit Tests">
+  <div class="bg" style="--gx:70%;--gy:-30%"></div>
+  <div>
+    <div class="ey rv" data-ed="Eyebrow">THỰC NGHIỆM</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Kết quả kiểm thử 20 lượt &amp; 105 Unit Tests</h2>
+  </div>
+  <div class="info rv" style="--d:.4">
+    <div><b>Đạt 3/4 chỉ tiêu</b><span>OCR chưa đạt mục tiêu</span></div>
+    <div><b>20 lượt kiểm thử</b><span>5 ảnh viết tay · 5 ảnh màn hình · 5 DOCX · 5 PDF</span></div>
+    <div><b>Max 27s</b><span>≤ 30s · 1–3 trang</span></div>
+    <div><b>105/105</b><span>Unit Tests (100%)</span></div>
+  </div>
+  <div class="body">
+    <div class="chart">
+      <svg viewBox="0 0 560 290" role="img" aria-label="Biểu đồ cột: OCR 82% so với mục tiêu 90% (chưa đạt); Bắt lỗi SGK 91% so với mục tiêu 85%; Câu đúng đáp án 94% so với mục tiêu 90%">
+        <g style="stroke:rgba(250,249,245,.13);stroke-width:1"><path d="M44 14 H552 M44 64 H552 M44 114 H552 M44 164 H552"/></g>
+        <path d="M44 214 H552" style="stroke:rgba(250,249,245,.5);stroke-width:1.2"/>
+        <g style="font-size:11px;fill:#a09d96;text-anchor:end"><text x="36" y="218">0%</text><text x="36" y="168">25%</text><text x="36" y="118">50%</text><text x="36" y="68">75%</text><text x="36" y="18">100%</text></g>
+        <line x1="44" x2="70" y1="6" y2="6" style="stroke:#e8a55a;stroke-width:2;stroke-dasharray:5 4"/><text x="76" y="10" style="font-size:11px;fill:#e8a55a">Mục tiêu</text>
+        <rect class="bar" style="--i:0" x="85" y="50" width="100" height="164" rx="3" fill="#c64545"/>
+        <rect class="bar" style="--i:1" x="240" y="32" width="100" height="182" rx="3" fill="#5db8a6"/>
+        <rect class="bar" style="--i:2" x="395" y="26" width="100" height="188" rx="3" fill="#5db8a6"/>
+        <g style="font-family:var(--f-serif);font-size:32px;text-anchor:middle"><text x="135" y="94" fill="#fff">82%</text><text x="290" y="76" fill="#141413">91%</text><text x="445" y="70" fill="#141413">94%</text></g>
+        <g style="stroke:#e8a55a;stroke-width:2;stroke-dasharray:5 4"><path d="M73 34 H197"/><path d="M228 44 H352"/><path d="M383 34 H507"/></g>
+        <g style="font-size:11px;font-weight:500;fill:#e8a55a"><text x="201" y="38">≥ 90%</text><text x="356" y="48">≥ 85%</text><text x="511" y="38">≥ 90%</text></g>
+        <g style="font-size:13px;fill:#faf9f5;text-anchor:middle"><text x="135" y="236">OCR</text><text x="290" y="236">Bắt lỗi SGK</text><text x="445" y="236">Câu đúng đáp án</text></g>
+        <rect x="73" y="246" width="124" height="28" rx="14" fill="#c64545"/><rect x="228" y="246" width="124" height="28" rx="14" fill="#5db872"/><rect x="383" y="246" width="124" height="28" rx="14" fill="#5db872"/>
+        <g style="font-size:12.5px;font-weight:600;text-anchor:middle"><text x="135" y="265" fill="#fff">-8% Chưa đạt</text><text x="290" y="265" fill="#141413">+6% Đạt chuẩn</text><text x="445" y="265" fill="#141413">+4% Đạt chuẩn</text></g>
+      </svg>
+    </div>
+    <div class="dt">
+      <div class="rw bad rv" style="--d:.7"><h4>OCR · 82% <em>Mục tiêu ≥ 90%</em></h4><p><b>Nguyên nhân:</b> chữ viết tay mờ. <b>Xử lý:</b> đã bổ sung màn hình rà soát OCR để người dùng chỉnh tay trước khi chấm.</p></div>
+      <div class="rw rv" style="--d:.85"><h4>Bắt lỗi SGK · 91% <em>Mục tiêu ≥ 85%</em></h4><p><b>Nguyên nhân:</b> nhờ kiểm định toàn ngữ cảnh 3 tầng.</p></div>
+      <div class="rw rv" style="--d:1"><h4>Câu đúng đáp án · 94% <em>Mục tiêu ≥ 90%</em></h4><p><b>Thời gian lâu nhất</b> 1–3 trang: 27s (≤ 30s).</p></div>
+    </div>
+  </div>
+  <p class="take rv" style="--d:1.15" data-ed="Takeaway">Đạt 3/4 chỉ tiêu — OCR 82% còn thiếu 8% so với mục tiêu ≥ 90%, đã bổ sung màn hình rà soát OCR để người dùng chỉnh tay trước khi chấm.</p>
+</section>
+
+<!-- ============ SLIDE 13 ============ -->
+<section class="sc sp s13 t-paper" id="s13" data-tone="paper" data-arch="A2 · Split Panel" data-title="Minh bạch sử dụng AI & GitHub công khai" data-short="Minh bạch AI & GitHub" data-k="Phân định vai trò nhóm, AI hỗ trợ lập trình và AI tích hợp trong sản phẩm · github.com/KDP-TDZ/test">
+  <div class="bg" style="--gx:10%;--gy:60%"></div>
+  <div class="l">
+    <div class="ey rv" data-ed="Eyebrow">MINH BẠCH AI &amp; MÃ NGUỒN</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Minh bạch sử dụng AI &amp; GitHub công khai</h2>
+    <div class="roles">
+      <div class="ro rv" style="--d:.5;--c:#a9583e"><div class="k">NHÓM<br>TÁC GIẢ</div><div><h3 data-ed="Vai trò 1">Vai trò nhóm tác giả</h3>
+        <div class="chips"><span class="chip">Ý tưởng thực tiễn</span><span class="chip">Phân tích chương trình GDPT 2018</span><span class="chip">Thiết kế luồng</span><span class="chip">UI/UX</span><span class="chip">Kiểm thử</span><span class="chip">Sửa lỗi</span><span class="chip">Xây dựng kho đề</span></div></div></div>
+      <div class="ro rv" style="--d:.65;--c:#8a5a12"><div class="k">AI HỖ TRỢ<br>LẬP TRÌNH</div><div><h3 data-ed="Vai trò 2">AI hỗ trợ lập trình</h3><p data-ed="Mô tả vai trò 2">Hỗ trợ sinh mã nguồn và tối ưu cấu trúc kỹ thuật dưới sự kiểm soát, kiểm thử của nhóm.</p></div></div>
+      <div class="ro rv" style="--d:.8;--c:#27796a"><div class="k">AI TRONG<br>SẢN PHẨM</div><div><h3 data-ed="Vai trò 3">AI tích hợp trong sản phẩm</h3><p data-ed="Mô tả vai trò 3">Vận hành OCR, kiểm định toàn ngữ cảnh, đối soát chéo và sinh câu hỏi trắc nghiệm.</p></div></div>
+    </div>
+  </div>
+  <div class="r">
+    <div class="repo rz" style="--d:.5">
+      <div class="bar"><span style="border:0;color:#faf9f5;padding:0;font-size:calc(var(--u)*1)">KDP-TDZ / test</span><span>MÃ NGUỒN MỞ</span></div>
+      <a class="qr" href="https://github.com/KDP-TDZ/test" target="_blank" rel="noopener" aria-label="Mở kho mã nguồn GitHub KDP-TDZ/test"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></a>
+      <div class="u">github.com/KDP-TDZ/test</div>
+      <a class="btn pri" href="https://github.com/KDP-TDZ/test" target="_blank" rel="noopener">Mở kho mã nguồn ↗</a>
+    </div>
+    <ul class="facts13 rv" style="--d:.8"><li>Mã nguồn công khai để Ban Giám khảo kiểm chứng</li><li>105/105 Unit Tests đạt (100%)</li><li>3 AI miễn phí dự phòng chéo trong sản phẩm</li></ul>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 ============ -->
+<section class="sc t-vivid s14" id="s14" data-tone="vivid" data-arch="Dual Page-Field · Route" data-title="Hạn chế, Cải tiến & Kiến nghị ứng dụng" data-short="Hạn chế & Kiến nghị" data-k="Cải tiến OCR chữ khó, mở rộng SGK & thi đồng thời, kiến nghị cho nhà trường, giáo viên và học sinh">
+  <div class="bg" style="--gx:40%;--gy:-40%"></div>
+  <div class="hdr">
+    <div class="ey rv" data-ed="Eyebrow">CẢI TIẾN &amp; KIẾN NGHỊ</div>
+    <h2 class="ti hd" data-ed="Tiêu đề">Hạn chế, Cải tiến &amp; Kiến nghị ứng dụng</h2>
+  </div>
+  <div class="rt">
+    <svg viewBox="0 0 896 44" aria-hidden="true">
+      <path class="trk dr" pathLength="1" d="M14 22 C100 4 160 40 245 22 S400 4 477 22 S640 40 708 22 H882"/>
+      <polygon points="882,15 896,22 882,29" fill="#a9583e"/>
+      <circle class="gl lp" r="5" fill="#e8a55a"/>
+      <g class="rz" style="--d:.7"><circle cx="14" cy="22" r="13" fill="#cc785c"/><circle cx="245" cy="22" r="13" fill="#cc785c"/><circle cx="477" cy="22" r="13" fill="#cc785c"/><circle cx="708" cy="22" r="13" fill="#cc785c"/>
+      <g style="text-anchor:middle"><text x="14" y="26">01</text><text x="245" y="26">02</text><text x="477" y="26">03</text><text x="708" y="26">04</text></g></g>
+    </svg>
+  </div>
+  <div class="fields">
+    <div class="g4">
+      <div class="fl rv" style="--d:.5">HẠN CHẾ &amp; CẢI TIẾN</div>
+      <div class="fl dk rv" style="--d:.5">KIẾN NGHỊ &amp; KHUYẾN NGHỊ</div>
+      <div class="it14 rv" style="--d:.6"><div class="no">01</div><h3 data-ed="Mục 1">Hạn chế &amp; Cải tiến OCR chữ khó</h3><p data-ed="Mô tả 1">Nâng độ chính xác chữ viết tay mờ, hình vẽ hình học, công thức phức tạp — hiện đạt 82%.</p></div>
+      <div class="it14 rv" style="--d:.7"><div class="no">02</div><h3 data-ed="Mục 2">Mở rộng SGK &amp; thi đồng thời</h3><p data-ed="Mô tả 2">Mở rộng kho SGK đa lớp/đa môn, tối ưu tải phòng thi đồng thời, cá nhân hóa lộ trình.</p></div>
+      <div class="it14 dk rv" style="--d:.8"><div class="no">03</div><h3 data-ed="Mục 3">Kiến nghị Nhà trường &amp; Giáo viên</h3><p data-ed="Mô tả 3">Thử nghiệm hỗ trợ tự học/chuyển đổi số; giáo viên đóng góp học liệu/đề chuẩn và thẩm định câu hỏi.</p></div>
+      <div class="it14 dk rv" style="--d:.9"><div class="no">04</div><h3 data-ed="Mục 4">Khuyến nghị dành cho Học sinh</h3><p data-ed="Mô tả 4">Dùng như trợ lý tự học chủ động, luôn đối chiếu kết quả AI với SGK và thầy cô.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15 ============ -->
+<section class="sc t-finale s15" id="s15" data-tone="finale" data-steps="2" data-arch="A14 · Finale" data-title="StudyCheck AI — Tự học chủ động, kiểm chứng chuẩn xác" data-short="Kết luận" data-k="Trân trọng cảm ơn Quý Ban Giám khảo! Kính mời trải nghiệm thực tế.">
+  <div class="bg" style="--gx:30%;--gy:70%"></div>
+  <div class="slot" data-slot="Ảnh nền kết luận (tùy chọn)"></div>
+  <div class="fin0 act" data-s="0">
+    <div class="ey rv" data-ed="Eyebrow">KẾT LUẬN</div>
+    <h2 class="ft2 hd" data-ed="Tiêu đề">StudyCheck AI — Tự học chủ động, kiểm chứng chuẩn xác</h2>
+    <p class="sb2 wr" data-ed="Phụ đề">Trân trọng cảm ơn Quý Ban Giám khảo! Kính mời trải nghiệm thực tế.</p>
+    <div class="kpis rv" style="--d:1">
+      <div class="kpi"><b><span class="cu" data-to="91">91</span><i>%</i></b><span data-ed="KPI 1">Phát hiện lỗi SGK, vượt ≥ 85%</span></div>
+      <div class="kpi"><b><span class="cu" data-to="94">94</span><i>%</i></b><span data-ed="KPI 2">Câu hỏi đúng đáp án, vượt ≥ 90%</span></div>
+      <div class="kpi"><b><span class="cu" data-to="27">27</span><i>s</i></b><span data-ed="KPI 3">Xử lý tối đa 3 trang, 105/105 Unit Tests đạt</span></div>
+    </div>
+    <div class="cta rv" style="--d:1.15"><button class="btn pri" id="btnWall">✦ Mở Memory Wall &amp; pháo hoa</button><a class="btn" href="https://github.com/KDP-TDZ/test" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+    <div class="foot rv" style="--d:1.2" data-ed="Chân trang">Phan Nguyên Lộc &amp; Huỳnh Tuấn Khang (10A1) · THPT Số 1 Phù Mỹ · github.com/KDP-TDZ/test</div>
+  </div>
+  <div class="wall" data-s="1">
+    <div class="ey">MEMORY WALL</div>
+    <h2 data-ed="Tiêu đề Memory Wall">14 slide đã trình bày — chạm để xem lại</h2>
+    <div class="wg" id="wg"></div>
+    <div class="wf"><button class="btn" id="btnBack">← Quay lại kết luận</button><span>Chạm một thẻ để mở Lightbox và nhảy tới slide</span></div>
+  </div>
+</section>
+</div><!-- /#slides -->
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="vig"></div>
+<div id="wipe" aria-hidden="true"><div class="cv"><span id="wlb">QUÉT · 01 / 15</span></div><div class="sl"><div class="ln"></div></div></div>
+<div class="frame" aria-hidden="true">
+  <svg class="fcn a" viewBox="0 0 24 24"><path d="M2 22 V2 H22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="fcn b" viewBox="0 0 24 24"><path d="M2 22 V2 H22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="fcn c" viewBox="0 0 24 24"><path d="M2 22 V2 H22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="fcn d" viewBox="0 0 24 24"><path d="M2 22 V2 H22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+</div>
+</div><!-- /#stage -->
+
+<div class="brand"><i>●</i><b>StudyCheck AI</b><span id="cnt">01 / 15</span></div>
+<div class="hud" role="toolbar" aria-label="Điều khiển trình chiếu">
+  <button class="hb nv" id="bPrev" aria-label="Slide trước" title="Trước (←)"><b>‹</b></button>
+  <button class="hb nv" id="bNext" aria-label="Slide sau" title="Sau (→)"><b>›</b></button>
+  <button class="hb" id="bGrid" aria-label="Lưới tổng quan" title="Lưới tổng quan (G)"><b>G</b><span class="lb">Lưới</span></button>
+  <button class="hb" id="bEdit" aria-label="Chế độ sửa nội dung" title="Sửa nội dung (S)"><b>S</b><span class="lb">Sửa</span></button>
+  <button class="hb" id="bSnd" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh (M)"><b>M</b><span class="lb" id="sndLb">Âm thanh: Bật</span></button>
+  <button class="hb" id="bPause" aria-label="Tạm dừng chuyển động nền" title="Tạm dừng chuyển động (P)"><b>P</b><span class="lb" id="pLb">Chuyển động</span></button>
+  <button class="hb" id="bFs" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><b>F</b><span class="lb">Toàn màn hình</span></button>
+  <button class="hb" id="bTh" aria-label="Đổi giao diện màu" title="Đổi chủ đề màu"><b>◐</b><span class="lb">Giao diện</span></button>
+</div>
+<div id="pg"></div>
+
+<div class="ov" id="ov" role="dialog" aria-label="Lưới tổng quan 15 slide">
+  <button class="xbtn" id="ovX">Đóng (Esc)</button>
+  <h2>Tổng quan 15 slide</h2>
+  <div class="gr" id="ovG"></div>
+  <p class="hint">← → ↑ ↓ / Space: chuyển slide · G: lưới · S: sửa · M: âm thanh · P: tạm dừng chuyển động · F: toàn màn hình · Esc: đóng</p>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Xem lại slide"><div class="card"><div class="no" id="lbNo"></div><h3 id="lbT"></h3><p id="lbK"></p><div class="row"><button class="b p" id="lbGo">Đi tới slide →</button><button class="b" id="lbX">Đóng</button></div></div></div>
+<aside id="ed" aria-label="Chế độ chỉnh sửa nội dung">
+  <header><b>CHỈNH SỬA · <span id="edN">01</span>/15</b><div class="nvb"><button class="eb" id="edPrev" aria-label="Slide trước">‹</button><button class="eb" id="edNext" aria-label="Slide sau">›</button><button class="eb" id="edClose">Đóng</button></div></header>
+  <div class="bd2" id="edBody"></div>
+  <footer>
+    <button class="eb p" id="edSave">Save HTML</button>
+    <button class="eb" id="edBak">Backup .json</button>
+    <button class="eb" id="edLoadB">Load backup</button>
+    <button class="eb" id="edRs">Restore slide</button>
+    <button class="eb" id="edRa">Restore all</button>
+    <input type="file" id="edLoad" accept=".json,application/json" hidden>
+  </footer>
+</aside>
+<div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+'use strict';
+var ORIGINAL = '<!doctype html>\n' + document.documentElement.outerHTML;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var slides = $$('.sc'), N = slides.length;
+var stage = $('#stage'), root = document.documentElement, body = document.body;
+var STEPS = slides.map(function (s) { return +s.dataset.steps || 0; });
+var state = { cur: -1, step: 0, busy: false, dir: 1, snd: true, paused: false, edOpen: false, ovOpen: false, lbOpen: false };
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+/* ---------- toast ---------- */
+var toastT;
+function toast(m) {
+  var t = $('#toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2300);
+}
+
+/* ---------- SoundFX (Web Audio API, 100% offline) ---------- */
+var SoundFX = (function () {
+  var ctx = null, master = null, nbuf = null;
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} } return ctx; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination);
+      var len = Math.floor(ctx.sampleRate * 1.5), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      nbuf = b;
+    } catch (e) { ctx = null; }
+    return ctx;
+  }
+  function ready() { return state.snd && init(); }
+  function tone(o) {
+    var t = ctx.currentTime + (o.t || 0), osc = ctx.createOscillator(), g = ctx.createGain(), dur = o.dur || 0.2, vol = o.vol || 0.15;
+    osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(o.f0, t);
+    if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (o.a || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(master); osc.start(t); osc.stop(t + dur + 0.03);
+  }
+  function noise(o) {
+    var t = ctx.currentTime + (o.t || 0), s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), dur = o.dur || 0.3;
+    s.buffer = nbuf; f.type = o.ft || 'bandpass'; f.Q.value = o.q || 3; f.frequency.setValueAtTime(o.f0, t);
+    if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || 0.2, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.1); s.stop(t + dur + 0.05);
+  }
+  return {
+    unlock: function () { if (state.snd) init(); },
+    transition: function (d) {
+      if (!ready()) return; var f = d > 0;
+      noise({ f0: f ? 420 : 1600, f1: f ? 1900 : 380, dur: 1.2, q: 5, vol: 0.2 });
+      tone({ f0: f ? 300 : 520, f1: f ? 520 : 300, dur: 1.1, vol: 0.05 });
+    },
+    click: function () { if (!ready()) return; tone({ type: 'triangle', f0: 680, f1: 480, dur: 0.04, vol: 0.16, a: 0.002 }); },
+    flip: function () { if (!ready()) return; noise({ f0: 1200, f1: 2600, dur: 0.18, q: 2, vol: 0.12 }); tone({ f0: 390, f1: 580, dur: 0.2, vol: 0.09 }); },
+    success: function () { if (!ready()) return; tone({ f0: 523.25, dur: 0.38, vol: 0.14 }); tone({ f0: 783.99, dur: 0.45, vol: 0.14, t: 0.07 }); },
+    alert: function () { if (!ready()) return; tone({ type: 'triangle', f0: 196, dur: 0.3, vol: 0.18 }); tone({ type: 'triangle', f0: 155.56, dur: 0.4, vol: 0.18, t: 0.12 }); },
+    firework: function () {
+      if (!ready()) return;
+      for (var k = 0; k < 7; k++) {
+        var t0 = k * 0.32;
+        noise({ ft: 'lowpass', f0: 500, f1: 120, dur: 0.35, q: 1, vol: 0.18, t: t0 });
+        for (var j = 0; j < 7; j++) tone({ f0: 1400 + Math.random() * 2800, f1: 900 + Math.random() * 600, dur: 0.14 + Math.random() * 0.12, vol: 0.04, t: t0 + 0.12 + j * 0.045 });
+      }
+    },
+    toggle: function () { init(); if (!ctx) return; tone({ f0: 659.25, dur: 0.3, vol: 0.12 }); tone({ f0: 987.77, dur: 0.4, vol: 0.12, t: 0.08 }); }
+  };
+})();
+
+/* ---------- text splitting (headline chars / paragraph words) ---------- */
+function getText(e) { return e.dataset.t !== undefined ? e.dataset.t : e.textContent; }
+function split(e) {
+  var txt = String(getText(e)).normalize('NFC'); e.dataset.t = txt; e.setAttribute('aria-label', txt);
+  var chars = e.classList.contains('hd'), i = 0; e.textContent = '';
+  txt.split(/(\s+)/).forEach(function (tok) {
+    if (!tok) return;
+    if (/^\s+$/.test(tok)) { e.appendChild(document.createTextNode(' ')); return; }
+    if (chars) {
+      var w = el('span', 'w'); w.setAttribute('aria-hidden', 'true');
+      Array.from(tok).forEach(function (c) { var s = el('span', 'ch', c); s.style.setProperty('--i', i++); w.appendChild(s); });
+      e.appendChild(w);
+    } else { var s2 = el('span', 'wd', tok); s2.style.setProperty('--i', i++); s2.setAttribute('aria-hidden', 'true'); e.appendChild(s2); }
+  });
+}
+function setText(e, v) {
+  v = String(v).normalize('NFC');
+  if (e.classList.contains('hd') || e.classList.contains('wr')) { e.classList.remove('prox-ready'); e.dataset.t = v; split(e); if (e.classList.contains('hd') && slides[state.cur] && slides[state.cur].contains(e)) setTimeout(function () { e.classList.add('prox-ready'); proxCollect(); }, 1800); }
+  else e.textContent = v;
+}
+slides.forEach(function (s, i) {
+  var n = 0;
+  $$('[data-ed]', s).forEach(function (e) {
+    e.dataset.key = 's' + i + '-' + (n++); e.__o = e.textContent.normalize('NFC'); e.__oh = e.innerHTML;
+    if (e.classList.contains('hd') || e.classList.contains('wr')) split(e);
+  });
+  $$('[data-slot]', s).forEach(function (e, j) { e.dataset.key = 'i' + i + '-' + j; });
+  s.classList.add('pre');
+});
+
+/* ---------- edits persistence ---------- */
+var KEY = 'sc-edits:' + location.pathname;
+var edits = { t: {}, img: {} };
+(function () {
+  var e = window.__EDITS;
+  if (e && typeof e === 'object') { edits.t = Object.assign({}, e.t || {}); edits.img = Object.assign({}, e.img || {}); }
+  try { var s = localStorage.getItem(KEY); if (s) { var o = JSON.parse(s); edits.t = Object.assign(edits.t, o.t || {}); edits.img = Object.assign(edits.img, o.img || {}); } } catch (err) {}
+})();
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (err) {} }
+function setSlot(e, url) {
+  if (url) { e.style.backgroundImage = 'url("' + url + '")'; e.classList.add('has'); }
+  else { e.style.backgroundImage = ''; e.classList.remove('has'); }
+}
+function restoreEl(e) { if (e.classList.contains('hd') || e.classList.contains('wr')) { e.dataset.t = e.__o; split(e); } else e.innerHTML = e.__oh; }
+function applyEdits() {
+  $$('[data-ed]').forEach(function (e) { var k = e.dataset.key; if (Object.prototype.hasOwnProperty.call(edits.t, k)) { var v = edits.t[k]; if (e.classList.contains('hd') || e.classList.contains('wr')) { e.dataset.t = v; split(e); } else e.textContent = v; } });
+  $$('[data-slot]').forEach(function (e) { var k = e.dataset.key; if (edits.img[k]) setSlot(e, edits.img[k]); });
+}
+applyEdits();
+
+/* ---------- ambient layers: dust canvas, pointer smoothing, proximity glow ---------- */
+var dust = $('#dust'), dctx = dust.getContext('2d'), dp = [], dRaf = 0, dcol = '204,120,92', dScale = 1;
+function hexRgb(h) { h = (h || '').trim().replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); if (h.length !== 6) return '204,120,92'; return parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16); }
+function dSize() { dScale = Math.min(window.devicePixelRatio || 1, 1.5); dust.width = Math.max(1, Math.round(stage.clientWidth * dScale)); dust.height = Math.max(1, Math.round(stage.clientHeight * dScale)); }
+function dInit() {
+  var n = window.innerWidth < 700 ? 14 : 44; dp = [];
+  for (var i = 0; i < n; i++) dp.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, vx: (Math.random() - 0.5) * 0.00006, vy: -0.00004 - Math.random() * 0.00008, a: 0.18 + Math.random() * 0.34, ph: Math.random() * 6.28 });
+}
+var lastT = 0;
+function dDraw(t, dt) {
+  var w = dust.width, h = dust.height; dctx.clearRect(0, 0, w, h);
+  for (var i = 0; i < dp.length; i++) {
+    var p = dp[i]; p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); } if (p.x < -0.02) p.x = 1.02; if (p.x > 1.02) p.x = -0.02;
+    var a = p.a * (0.7 + 0.3 * Math.sin(t / 1400 + p.ph));
+    dctx.beginPath(); dctx.fillStyle = 'rgba(' + dcol + ',' + a.toFixed(3) + ')';
+    dctx.arc(p.x * w, p.y * h, p.r * dScale * (w / 1400 + 0.4), 0, 6.283); dctx.fill();
+  }
+}
+function dLoop(t) {
+  if (state.paused || reduced || document.hidden) { dRaf = 0; return; }
+  var dt = Math.min(60, t - lastT || 16); lastT = t; dDraw(t, dt); dRaf = requestAnimationFrame(dLoop);
+}
+function dStart() { if (!dRaf && !state.paused && !reduced) dRaf = requestAnimationFrame(dLoop); }
+function themeColor() { dcol = hexRgb(getComputedStyle(body).getPropertyValue('--pri')); }
+
+var tx = 0, ty = 0, cx = 0, cy = 0, ticking = false, pmx = -9999, pmy = -9999, pRaf = 0, proxEls = [];
+function pTick() {
+  cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09;
+  stage.style.setProperty('--mx', cx.toFixed(3)); stage.style.setProperty('--my', cy.toFixed(3));
+  stage.style.setProperty('--p', Math.max(0, 1 - Math.hypot(cx, cy)).toFixed(3));
+  if (Math.abs(tx - cx) > 0.003 || Math.abs(ty - cy) > 0.003) requestAnimationFrame(pTick); else ticking = false;
+}
+function proxCollect() {
+  proxEls = []; var s = slides[state.cur]; if (!s) return;
+  $$('.hd.prox-ready .ch', s).forEach(function (c) { var r = c.getBoundingClientRect(); proxEls.push({ el: c, x: r.left + r.width / 2, y: r.top + r.height / 2, v: 0 }); });
+}
+function proxStep() {
+  pRaf = 0; var R = stage.clientWidth * 0.11;
+  for (var i = 0; i < proxEls.length; i++) {
+    var o = proxEls[i], v = Math.max(0, 1 - Math.hypot(pmx - o.x, pmy - o.y) / R); v = Math.round(v * 20) / 20;
+    if (v !== o.v) { o.v = v; o.el.style.setProperty('--pp', v); }
+  }
+}
+window.addEventListener('pointermove', function (e) {
+  if (reduced) return;
+  var r = stage.getBoundingClientRect();
+  tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)); ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+  if (!ticking) { ticking = true; requestAnimationFrame(pTick); }
+  pmx = e.clientX; pmy = e.clientY; if (!pRaf && proxEls.length) pRaf = requestAnimationFrame(proxStep);
+}, { passive: true });
+
+/* ---------- slide switching with Optical OCR Scan-Wipe ---------- */
+var wipeEl = $('#wipe'), cv = $('#wipe .cv'), sl = $('#wipe .sl');
+function wipe(d, n, mid, end) {
+  var D = 1250, E = 'cubic-bezier(.65,0,.35,1)';
+  $('#wlb').textContent = 'QUÉT · ' + pad(n + 1) + ' / ' + N;
+  wipeEl.className = 'go ' + (d > 0 ? 'f' : 'b');
+  var a = d > 0 ? ['inset(0px 0px 0px 100%)', 'inset(0px 0px 0px 0%)', 'inset(0px 100% 0px 0px)'] : ['inset(0px 100% 0px 0px)', 'inset(0px 0% 0px 0px)', 'inset(0px 0px 0px 100%)'];
+  var x0 = d > 0 ? 'translateX(100%)' : 'translateX(0%)', x1 = d > 0 ? 'translateX(0%)' : 'translateX(100%)';
+  var c1 = cv.animate([{ clipPath: a[0], easing: E, offset: 0 }, { clipPath: a[1], offset: 0.45 }, { clipPath: a[1], easing: E, offset: 0.55 }, { clipPath: a[2], offset: 1 }], { duration: D, fill: 'both' });
+  var c2 = sl.animate([{ transform: x0, opacity: 1, easing: E, offset: 0 }, { transform: x1, opacity: 1, offset: 0.45 }, { transform: x0, opacity: 0, offset: 0.46 }, { transform: x0, opacity: 1, easing: E, offset: 0.55 }, { transform: x1, opacity: 1, offset: 1 }], { duration: D, fill: 'both' });
+  setTimeout(mid, D * 0.5);
+  setTimeout(function () { try { c1.cancel(); c2.cancel(); } catch (e) {} wipeEl.className = ''; end(); }, D + 40);
+}
+function updHud() {
+  $('#cnt').textContent = pad(state.cur + 1) + ' / ' + N;
+  $('#pg').style.transform = 'scaleX(' + ((state.cur + 1) / N) + ')';
+  try { history.replaceState(null, '', '#slide-' + pad(state.cur + 1)); } catch (e) {}
+  if (state.edOpen) renderEd();
+}
+function applyStep() {
+  var s = slides[state.cur]; if (!s) return; s.dataset.step = state.step;
+  $$('[data-s]', s).forEach(function (e) { e.classList.toggle('act', +e.dataset.s === state.step); });
+}
+function countUp(s) {
+  $$('.cu', s).forEach(function (e) {
+    var to = +e.dataset.to; if (reduced) { e.textContent = to; return; }
+    e.textContent = '0'; var t0 = performance.now() + 600, dur = 1300;
+    (function f(t) { var k = Math.min(1, Math.max(0, (t - t0) / dur)); e.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(performance.now());
+  });
+}
+function onEnter(n) {
+  var s = slides[n]; countUp(s); closeDD();
+  if (!reduced) setTimeout(function () { if (state.cur === n) { $$('.hd', s).forEach(function (h) { h.classList.add('prox-ready'); }); proxCollect(); } }, 2400);
+}
+function show(n, d, st, instant) {
+  if (n === state.cur || n < 0 || n >= N || state.busy) return;
+  var swap = function () {
+    var old = slides[state.cur];
+    if (old) { old.classList.remove('on'); $$('.hd.prox-ready', old).forEach(function (h) { h.classList.remove('prox-ready'); }); }
+    proxEls = []; slides[n].classList.add('on'); state.cur = n; state.step = st || 0; applyStep(); updHud(); onEnter(n);
+  };
+  if (instant || reduced || state.cur < 0) { swap(); return; }
+  state.busy = true; state.dir = d; root.style.setProperty('--dir', d);
+  SoundFX.transition(d); wipe(d, n, swap, function () { state.busy = false; });
+}
+function setStep(ns) {
+  state.step = ns; applyStep(); SoundFX.click();
+  if (state.cur === 14 && ns === 1) fireworks();
+}
+function go(d) {
+  if (state.busy) return;
+  if (ddOpen()) { closeDD(); return; }
+  var m = STEPS[state.cur];
+  if (m) { var ns = state.step + d; if (ns >= 0 && ns < m) { setStep(ns); return; } }
+  var n = state.cur + d; if (n < 0 || n >= N) return;
+  show(n, d, d < 0 && STEPS[n] ? STEPS[n] - 1 : 0);
+}
+function jump(n) { if (n === state.cur) return; show(n, n > state.cur ? 1 : -1, 0); }
+
+/* ---------- input: wheel accumulator, touch, keyboard ---------- */
+var acc = 0, accT = 0, swallow = 0;
+function blocked() { return state.edOpen || state.ovOpen || state.lbOpen; }
+window.addEventListener('wheel', function (e) {
+  if (blocked()) return; e.preventDefault();
+  var now = performance.now();
+  if (state.busy || now < swallow) { swallow = now + 170; acc = 0; return; }
+  if (now - accT > 140) acc = 0; accT = now; acc += e.deltaY;
+  if (Math.abs(acc) >= 55) { var d = acc > 0 ? 1 : -1; acc = 0; swallow = now + 170; go(d); }
+}, { passive: false, capture: true });
+var tsx = 0, tsy = 0, tsOK = false;
+window.addEventListener('touchstart', function (e) {
+  if (blocked() || (e.target.closest && e.target.closest('#ed,.ov,#lb'))) { tsOK = false; return; }
+  tsOK = true; tsx = e.touches[0].clientX; tsy = e.touches[0].clientY;
+}, { passive: true });
+window.addEventListener('touchend', function (e) {
+  if (!tsOK) return; var t = e.changedTouches[0], dx = t.clientX - tsx, dy = t.clientY - tsy;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) <= 50) return;
+  if (Math.abs(dy) > Math.abs(dx)) go(dy < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1);
+}, { passive: true });
+window.addEventListener('pointerdown', function () { SoundFX.unlock(); }, { once: true });
+window.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var tg = e.target, tag = tg && tg.tagName, typing = tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT', k = e.key;
+  if (k === 'Escape') { if (state.lbOpen) closeLB(); else if (state.ovOpen) closeOv(); else if (ddOpen()) closeDD(); else if (state.edOpen) closeEd(); return; }
+  if (typing) return; SoundFX.unlock();
+  var kl = k.length === 1 ? k.toLowerCase() : k;
+  if (kl === 'g') { e.preventDefault(); toggleOv(); return; }
+  if (kl === 's') { e.preventDefault(); toggleEd(); return; }
+  if (kl === 'm') { e.preventDefault(); toggleSnd(); return; }
+  if (kl === 'p') { e.preventDefault(); togglePause(); return; }
+  if (kl === 'f') { e.preventDefault(); toggleFs(); return; }
+  if (state.ovOpen || state.lbOpen) return;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && tag !== 'BUTTON' && tag !== 'A')) { e.preventDefault(); go(1); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(-1); }
+  else if (k === 'Home') { e.preventDefault(); jump(0); }
+  else if (k === 'End') { e.preventDefault(); jump(N - 1); }
+});
+window.addEventListener('hashchange', function () { var n = fromHash(); if (n !== state.cur) jump(n); });
+function fromHash() { var m = /slide-(\d+)/.exec(location.hash); return m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0; }
+
+/* ---------- HUD buttons ---------- */
+function toggleSnd() {
+  state.snd = !state.snd; var b = $('#bSnd'); b.classList.toggle('off', !state.snd);
+  $('#sndLb').textContent = 'Âm thanh: ' + (state.snd ? 'Bật' : 'Tắt');
+  if (state.snd) SoundFX.toggle(); toast('Âm thanh: ' + (state.snd ? 'Bật' : 'Tắt'));
+}
+function togglePause() {
+  state.paused = !state.paused; body.classList.toggle('paused', state.paused); $('#bPause').classList.toggle('act', state.paused);
+  $('#pLb').textContent = state.paused ? 'Đã tạm dừng' : 'Chuyển động';
+  if (!state.paused) dStart(); toast(state.paused ? 'Đã tạm dừng chuyển động nền' : 'Tiếp tục chuyển động nền');
+}
+function toggleFs() {
+  try { if (!document.fullscreenElement && !document.webkitFullscreenElement) (root.requestFullscreen || root.webkitRequestFullscreen).call(root); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { toast('Trình duyệt không hỗ trợ toàn màn hình'); }
+}
+function setTheme(t) {
+  body.dataset.th = t; try { localStorage.setItem('sc-theme', t); } catch (e) {} themeColor();
+}
+$('#bPrev').addEventListener('click', function () { SoundFX.unlock(); go(-1); });
+$('#bNext').addEventListener('click', function () { SoundFX.unlock(); go(1); });
+$('#bGrid').addEventListener('click', function () { SoundFX.unlock(); toggleOv(); });
+$('#bEdit').addEventListener('click', function () { SoundFX.unlock(); toggleEd(); });
+$('#bSnd').addEventListener('click', function () { SoundFX.unlock(); toggleSnd(); });
+$('#bPause').addEventListener('click', togglePause);
+$('#bFs').addEventListener('click', toggleFs);
+$('#bTh').addEventListener('click', function () { SoundFX.unlock(); var t = body.dataset.th === 'warm' ? 'cobalt' : 'warm'; setTheme(t); SoundFX.click(); toast('Giao diện: ' + (t === 'warm' ? 'Warm Editorial (Coral–Teal)' : 'Cobalt–Teal')); });
+
+/* ---------- overview grid ---------- */
+function buildOv() {
+  var g = $('#ovG');
+  slides.forEach(function (s, i) {
+    var b = el('button', 'oc'); b.dataset.tone = s.dataset.tone; b.dataset.i = i;
+    b.appendChild(el('small', '', pad(i + 1) + ' · ' + s.dataset.arch)); b.appendChild(el('b', '', s.dataset.short));
+    b.addEventListener('click', function () { closeOv(); SoundFX.click(); jump(i); }); g.appendChild(b);
+  });
+}
+function openOv() { state.ovOpen = true; $('#ov').classList.add('open'); $$('#ovG .oc').forEach(function (b) { b.classList.toggle('cur', +b.dataset.i === state.cur); }); SoundFX.click(); var c = $('#ovG .cur'); if (c) c.focus(); }
+function closeOv() { state.ovOpen = false; $('#ov').classList.remove('open'); }
+function toggleOv() { if (state.ovOpen) closeOv(); else openOv(); }
+$('#ovX').addEventListener('click', closeOv);
+
+/* ---------- lightbox + memory wall ---------- */
+var lbIdx = 0;
+function openLB(i) {
+  lbIdx = i; var s = slides[i], lb = $('#lb'); lb.dataset.tone = s.dataset.tone;
+  $('#lbNo').textContent = 'SLIDE ' + pad(i + 1) + ' · ' + s.dataset.arch.toUpperCase(); $('#lbT').textContent = s.dataset.title; $('#lbK').textContent = s.dataset.k;
+  $('#lbGo').textContent = 'Đi tới slide ' + pad(i + 1) + ' →'; lb.classList.add('open'); state.lbOpen = true; SoundFX.click(); $('#lbGo').focus();
+}
+function closeLB() { $('#lb').classList.remove('open'); state.lbOpen = false; }
+$('#lbX').addEventListener('click', closeLB);
+$('#lb').addEventListener('click', function (e) { if (e.target === this) closeLB(); });
+$('#lbGo').addEventListener('click', function () { closeLB(); jump(lbIdx); });
+(function () {
+  var wg = $('#wg');
+  for (var i = 0; i < N - 1; i++) (function (i) {
+    var s = slides[i], c = el('button', 'wc'); c.dataset.tone = s.dataset.tone; c.style.setProperty('--i', i);
+    c.appendChild(el('span', 'n', pad(i + 1))); c.appendChild(el('b', '', s.dataset.short)); c.appendChild(el('small', '', s.dataset.arch));
+    c.setAttribute('aria-label', 'Mở slide ' + (i + 1) + ': ' + s.dataset.short);
+    c.addEventListener('click', function () { openLB(i); }); wg.appendChild(c);
+  })(i);
+})();
+$('#btnWall').addEventListener('click', function () { setStep(1); });
+$('#btnBack').addEventListener('click', function () { setStep(0); });
+
+/* ---------- fireworks ---------- */
+var fx = $('#fx'), fctx = fx.getContext('2d'), parts = [], fRun = false;
+function fSize() { var d = Math.min(window.devicePixelRatio || 1, 1.5); fx.width = Math.round(window.innerWidth * d); fx.height = Math.round(window.innerHeight * d); fx._d = d; }
+function burst(x, y) {
+  var cols = ['#cc785c', '#5db8a6', '#e8a55a', '#faf9f5', '#3B82F6'], c = cols[Math.floor(Math.random() * cols.length)];
+  for (var i = 0; i < 70; i++) { var a = Math.random() * 6.283, s = 1.5 + Math.random() * 5.5; parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, c: c, r: 1.2 + Math.random() * 1.8 }); }
+}
+function fLoop() {
+  var d = fx._d || 1; fctx.clearRect(0, 0, fx.width, fx.height);
+  for (var i = parts.length - 1; i >= 0; i--) {
+    var p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.vx *= 0.985; p.vy *= 0.985; p.l -= 0.011;
+    if (p.l <= 0) { parts.splice(i, 1); continue; }
+    fctx.globalAlpha = Math.max(0, p.l); fctx.fillStyle = p.c; fctx.beginPath(); fctx.arc(p.x * d, p.y * d, p.r * d, 0, 6.283); fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(fLoop); else { fRun = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+}
+function fireworks() {
+  SoundFX.firework(); if (reduced) { toast('Cảm ơn Quý Ban Giám khảo!'); return; }
+  fSize();
+  for (var k = 0; k < 7; k++) (function (k) { setTimeout(function () { burst(window.innerWidth * (0.15 + Math.random() * 0.7), window.innerHeight * (0.15 + Math.random() * 0.45)); if (!fRun) { fRun = true; requestAnimationFrame(fLoop); } }, k * 320); })(k);
+}
+
+/* ---------- slide 8: step buttons ---------- */
+$$('.sb').forEach(function (b) { b.addEventListener('click', function () { setStep(+b.dataset.s); }); });
+
+/* ---------- slide 9: tabs & export ---------- */
+function setTab(i) {
+  $$('.tb').forEach(function (b) { b.classList.toggle('act', +b.dataset.tab === i); });
+  $$('.fd').forEach(function (f) { f.classList.toggle('act', +f.dataset.fd === i); });
+  $$('.hl').forEach(function (h) { h.classList.toggle('sel', +h.dataset.hl === i); });
+}
+$$('.tb').forEach(function (b) { b.addEventListener('click', function () { setTab(+b.dataset.tab); SoundFX.click(); }); });
+$$('[data-exp]').forEach(function (b) { b.addEventListener('click', function () { var x = b.dataset.exp; SoundFX.success(); toast('Đã tạo báo cáo kiểm định.' + x + ' (mô phỏng tải xuống)'); }); });
+
+/* ---------- slide 10: quiz & flashcard ---------- */
+var QZ = [
+  { q: 'Từ ngưỡng nào hệ thống chuyển sang chấm bằng 2 API độc lập rồi hợp nhất?', o: ['1.000 từ', '1.500 từ', '2.000 từ', '3.000 từ'], a: 1 },
+  { q: 'Ngân hàng câu sai được ôn lặp theo chu kỳ nào?', o: ['1–2–4–8 ngày', '2–4–6–8 ngày', '1–3–7–14 ngày', '7–14–30 ngày'], a: 2 },
+  { q: 'Phần II (Đúng/Sai): đúng cả 4 ý được bao nhiêu điểm?', o: ['0,25đ', '0,5đ', '1,0đ', '0,1đ'], a: 2 }
+];
+var qi = 0, answered = false;
+function renderQ() {
+  var q = QZ[qi], ops = $('#ops'); answered = false; $('#qq').textContent = q.q; ops.innerHTML = ''; $('#fb').textContent = 'Chọn A/B/C/D để thử trả lời.';
+  q.o.forEach(function (t, i) {
+    var b = el('button', 'op'); b.appendChild(el('b', '', 'ABCD'.charAt(i))); b.appendChild(el('span', '', t));
+    b.addEventListener('click', function () {
+      if (answered) return; answered = true; var ok = i === q.a;
+      b.classList.add(ok ? 'ok' : 'no'); if (!ok) ops.children[q.a].classList.add('ok');
+      $('#fb').textContent = ok ? 'Chính xác!' : 'Chưa đúng — đáp án đúng: ' + 'ABCD'.charAt(q.a) + '.';
+      if (ok) SoundFX.success(); else SoundFX.alert();
+    });
+    ops.appendChild(b);
+  });
+}
+$('#qNext').addEventListener('click', function () { qi = (qi + 1) % QZ.length; SoundFX.click(); renderQ(); });
+$$('#pk button').forEach(function (b) { b.addEventListener('click', function () { $$('#pk button').forEach(function (x) { x.classList.toggle('act', x === b); }); $('#pkTxt').textContent = 'Gói ' + b.dataset.n + ' câu · xem trước 3 câu minh họa'; SoundFX.click(); }); });
+renderQ();
+var FC = [
+  { q: 'Biệt thức Δ của phương trình ax² + bx + c = 0?', a: 'Δ = b² − 4ac' },
+  { q: 'Chu kỳ ôn lặp câu sai?', a: '1 – 3 – 7 – 14 ngày' },
+  { q: 'Ngưỡng chuyển sang 2 API + hợp nhất?', a: '≥ 1.500 từ' },
+  { q: 'Phân số tương đương của 0,5?', a: '1/2' }
+];
+var fi = 0, fcEl = $('#fc');
+function renderFC() { $('#fcQ').textContent = FC[fi].q; $('#fcA').textContent = FC[fi].a; }
+fcEl.addEventListener('click', function () { fcEl.classList.toggle('flip'); SoundFX.flip(); });
+$$('.sv button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    SoundFX.click(); toast('Đã ghi nhận mức nhớ: ' + b.dataset.r);
+    fcEl.classList.remove('flip'); setTimeout(function () { fi = (fi + 1) % FC.length; renderFC(); }, 420);
+  });
+});
+renderFC();
+
+/* ---------- slide 11: deep-dive ---------- */
+var dd = $('#dd');
+function ddOpen() { return dd.classList.contains('open'); }
+function openDD(i) { dd.classList.add('open'); $$('.ddc', dd).forEach(function (c) { c.classList.toggle('act', +c.dataset['for'] === i); }); SoundFX.click(); }
+function closeDD() { dd.classList.remove('open'); }
+$$('.md').forEach(function (b) { b.addEventListener('click', function () { openDD(+b.dataset.dd); }); });
+$('#ddX').addEventListener('click', function () { closeDD(); SoundFX.click(); });
+
+/* ---------- slide 13: QR-style badge ---------- */
+(function () {
+  var svg = $('#qr'), n = 25, NS = 'http://www.w3.org/2000/svg', s = 'https://github.com/KDP-TDZ/test', h = 2166136261;
+  for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
+  if (!h) h = 1;
+  function rnd() { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }
+  function rect(x, y, w, hh, f) { var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', hh); r.setAttribute('fill', f); svg.appendChild(r); }
+  function finder(x, y) { rect(x, y, 7, 7, '#141413'); rect(x + 1, y + 1, 5, 5, '#faf9f5'); rect(x + 2, y + 2, 3, 3, '#141413'); }
+  rect(0, 0, n, n, '#faf9f5');
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+    var inF = (r < 8 && c < 8) || (r < 8 && c > n - 9) || (r > n - 9 && c < 8);
+    if (!inF && rnd() > 0.52) rect(c, r, 1, 1, '#141413');
+  }
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+})();
+
+/* ---------- editor mode (S) ---------- */
+function heavy(e) { return e.classList.contains('hd') || e.classList.contains('wr'); }
+function renderEd() {
+  var bd = $('#edBody'); bd.innerHTML = ''; $('#edN').textContent = pad(state.cur + 1);
+  var s = slides[state.cur], els = $$('[data-ed]', s), sls = $$('[data-slot]', s);
+  bd.appendChild(el('h4', '', 'VĂN BẢN · SLIDE ' + pad(state.cur + 1) + ' · ' + els.length + ' MỤC'));
+  els.forEach(function (e) {
+    bd.appendChild(el('label', '', e.dataset.ed));
+    var ta = document.createElement('textarea'), tm; ta.value = getText(e); ta.rows = Math.min(6, Math.max(2, Math.ceil(ta.value.length / 36)));
+    ta.addEventListener('input', function () {
+      var v = ta.value; edits.t[e.dataset.key] = v.normalize('NFC'); persist(); clearTimeout(tm);
+      if (heavy(e)) tm = setTimeout(function () { setText(e, v); }, 280); else setText(e, v);
+    });
+    bd.appendChild(ta);
+  });
+  if (sls.length) bd.appendChild(el('h4', '', 'VÙNG ẢNH · REPLACE IMAGE'));
+  sls.forEach(function (e) {
+    bd.appendChild(el('label', '', e.dataset.slot));
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.style.cssText = 'width:100%;font:12px var(--f-sans);color:#d6d2c9';
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      readImg(f, function (url) { setSlot(e, url); edits.img[e.dataset.key] = url; persist(); toast('Đã thay ảnh (thu gọn tối đa 1920px)'); });
+    });
+    bd.appendChild(inp);
+    var rm = el('button', 'eb', 'Xóa ảnh'); rm.style.marginTop = '6px'; rm.addEventListener('click', function () { setSlot(e, null); delete edits.img[e.dataset.key]; persist(); inp.value = ''; }); bd.appendChild(rm);
+  });
+}
+function readImg(file, cb) {
+  var fr = new FileReader();
+  fr.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 1920 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.86));
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function openEd() { state.edOpen = true; $('#ed').classList.add('open'); body.classList.add('editing'); $('#bEdit').classList.add('act'); renderEd(); }
+function closeEd() { var a = document.activeElement; if (a && a.closest && a.closest('#ed') && a.blur) a.blur(); state.edOpen = false; $('#ed').classList.remove('open'); body.classList.remove('editing'); $('#bEdit').classList.remove('act'); }
+function toggleEd() { if (state.edOpen) closeEd(); else openEd(); SoundFX.click(); }
+function dl(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600); }
+$('#edClose').addEventListener('click', closeEd);
+$('#edPrev').addEventListener('click', function () { go(-1); });
+$('#edNext').addEventListener('click', function () { go(1); });
+$('#edSave').addEventListener('click', function () {
+  var json = JSON.stringify(edits).replace(/</g, '\\u003c');
+  var html = ORIGINAL.replace(/<script id="edits">[\s\S]*?<\/script>/, function () { return '<script id="edits">window.__EDITS=' + json + ';<\/script>'; });
+  dl('studycheck_ai_presentation.html', new Blob([html], { type: 'text/html;charset=utf-8' })); toast('Đã xuất tệp HTML mới kèm nội dung đã sửa');
+});
+$('#edBak').addEventListener('click', function () { dl('studycheck_ai_backup.json', new Blob([JSON.stringify(edits, null, 2)], { type: 'application/json' })); toast('Đã xuất backup .json'); });
+$('#edLoadB').addEventListener('click', function () { $('#edLoad').click(); });
+$('#edLoad').addEventListener('change', function () {
+  var f = this.files && this.files[0]; if (!f) return; var fr = new FileReader();
+  fr.onload = function () {
+    try {
+      var o = JSON.parse(fr.result); restoreAll(false); edits = { t: o.t || {}, img: o.img || {} }; applyEdits(); persist(); renderEd(); toast('Đã nạp backup');
+    } catch (err) { toast('Tệp backup không hợp lệ'); }
+  };
+  fr.readAsText(f); this.value = '';
+});
+function restoreScope(scope) {
+  $$('[data-ed]', scope).forEach(function (e) { delete edits.t[e.dataset.key]; restoreEl(e); });
+  $$('[data-slot]', scope).forEach(function (e) { delete edits.img[e.dataset.key]; setSlot(e, null); });
+}
+function restoreAll(msg) { restoreScope(document); persist(); if (state.edOpen) renderEd(); if (msg !== false) toast('Đã khôi phục toàn bộ nội dung gốc'); }
+$('#edRs').addEventListener('click', function () { restoreScope(slides[state.cur]); persist(); renderEd(); toast('Đã khôi phục slide ' + pad(state.cur + 1)); });
+$('#edRa').addEventListener('click', function () { restoreAll(); });
+
+/* ---------- boot ---------- */
+function onResize() { dSize(); if (dp.length && (state.paused || reduced)) dDraw(0, 0); proxCollect(); }
+window.addEventListener('resize', onResize);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) dStart(); });
+try { var th = localStorage.getItem('sc-theme'); if (th === 'cobalt' || th === 'warm') body.dataset.th = th; } catch (e) {}
+themeColor(); dSize(); dInit(); buildOv();
+if (reduced) dDraw(0, 0); else dStart();
+show(fromHash(), 1, 0, true);
+if (window.innerHeight > window.innerWidth) setTimeout(function () { toast('Xoay ngang màn hình để xem slide rõ hơn'); }, 800);
+})();
+</script>
+</body>
+</html>
